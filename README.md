@@ -74,11 +74,9 @@ First, install Docker Engine and the Docker Compose plugin.
 Clone the repository and enter the project directory:
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/Yongyanliu65/nova-turtlesim.git
 cd nova-turtlesim
 ```
-
-Replace `<REPOSITORY_URL>` with the actual repository URL after publishing.
 
 Build all required components:
 
