@@ -1,0 +1,18 @@
+# ROS 2 build artifacts
+ros_ws/build/
+ros_ws/install/
+ros_ws/log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# VS Code local configuration
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
