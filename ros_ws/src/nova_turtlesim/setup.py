@@ -21,10 +21,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='liut1',
-    maintainer_email='liut1@todo.todo',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    maintainer='Yongyan Liu',
+    maintainer_email='liut19707@gmail.com',
+    description='ROS 2 Humble dual-container Turtlesim chase-and-flee project',
+    license='MIT',
     extras_require={
         'test': [
             'pytest',

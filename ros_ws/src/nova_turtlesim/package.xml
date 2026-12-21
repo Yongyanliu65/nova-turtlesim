@@ -3,9 +3,9 @@
 <package format="3">
   <name>nova_turtlesim</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="liut1@todo.todo">liut1</maintainer>
-  <license>TODO: License declaration</license>
+  <description>ROS 2 Humble dual-container Turtlesim chase-and-flee project</description>
+  <maintainer email="liut19707@gmail.com">Yongyan Liu</maintainer>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
