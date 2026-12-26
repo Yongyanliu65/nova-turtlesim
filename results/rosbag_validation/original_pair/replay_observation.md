@@ -24,7 +24,7 @@ The observed message count matched the expected count for both pose topics.
 
 ## Evidence
 
-![Final replay visualization](../media/replay_final.webp)
+![Final replay visualization](../media/replay_final.png)
 
 [Watch the full replay demonstration (Google Drive)](https://drive.google.com/file/d/1l3_-Jc54tCkqLU_IAWabfekt-87-50Zf/view)
 
