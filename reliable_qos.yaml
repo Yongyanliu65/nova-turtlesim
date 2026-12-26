@@ -1,0 +1,16 @@
+/turtle1/pose:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+/turtle2/pose:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+/turtle1/cmd_vel:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+/turtle2/cmd_vel:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
