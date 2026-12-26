@@ -186,3 +186,65 @@ are demonstrated by the original pair; strict order and timing fidelity are
 not demonstrated. Independent documented repetitions (three) and actual
 replay observations remain required for full sign-off. A reproducibility
 procedure is now provided, but no clean-environment runtime pass is claimed.
+
+## Visual Replay Reproduction
+
+The existing `nova-with-bag` Docker image contains two ROS 2 Humble environments. Both must be sourced to make rosbag2, geometry_msgs, and turtlesim available.
+
+Stop the original simulation before replay:
+
+```bash
+cd ~/projects/nova-turtlesim
+sudo docker compose down
+```
+
+### Terminal 1: Start the Read-Only Replay Viewer
+
+```bash
+sudo docker run --rm -it \
+  --network host --ipc host \
+  -e ROS_DOMAIN_ID=43 \
+  -e ROS_LOCALHOST_ONLY=0 \
+  -e DISPLAY="$DISPLAY" \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v "$PWD:/data:ro" \
+  -w /data \
+  nova-with-bag bash -c '
+    source /opt/ros/humble/setup.bash
+    source /opt/ros2_humble/install/local_setup.bash
+    python3 scripts/replay_viewer.py
+  '
+```
+
+### Terminal 2: Replay Bag A
+
+```bash
+sudo docker run --rm -it \
+  --network host --ipc host \
+  -e ROS_DOMAIN_ID=43 \
+  -e ROS_LOCALHOST_ONLY=0 \
+  -v "$PWD:/data:ro" \
+  -w /data \
+  nova-with-bag bash -c '
+    source /opt/ros/humble/setup.bash
+    source /opt/ros2_humble/install/local_setup.bash
+    ros2 bag play experiment_A \
+      --start-paused \
+      --qos-profile-overrides-path reliable_qos.yaml
+  '
+```
+
+Press SPACE in Terminal 2 to resume playback.
+
+The replay uses ROS Domain ID 43 to isolate historical data from the original simulation. The project directory is mounted as read-only to protect the recorded data.
+
+### Observed Results
+
+- Turtle 1: 2454 pose messages received.
+- Turtle 2: 2454 pose messages received.
+- Total: 4908 pose messages received.
+- Both historical trajectories were successfully visualized.
+
+Successful visualization and matching message counts do not establish strict ordering or timing fidelity.
+
+See the [visual replay observation report](../results/rosbag_validation/original_pair/replay_observation.md) for additional evidence and limitations.
