@@ -26,7 +26,7 @@ The observed message count matched the expected count for both pose topics.
 
 ![Final replay visualization](../media/replay_final.webp)
 
-A screen recording of the replay demonstration is also available.
+[Watch the full replay demonstration (Google Drive)](https://drive.google.com/file/d/1l3_-Jc54tCkqLU_IAWabfekt-87-50Zf/view)
 
 ## Limitations
 
