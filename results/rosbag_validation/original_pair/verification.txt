@@ -1,0 +1,19 @@
+A: experiment_A | B: experiment_B
+Thresholds (ms): {'mean_interval_ms': 10, 'max_interval_ms': 100, 'max_relative_time_ms': 250}
+Topic                 Count A/B    Count  Content Order  Misordered  Timing        Result
+/turtle1/pose          2454/2454  PASS   PASS    FAIL          450 NOT ALIGNED   FAIL
+  Span A/B: 33.996236301 / 30.972846499 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: False; row-ID timestamp backsteps A/B: 2853.055/2920.183 ms
+/turtle2/pose          2454/2454  PASS   PASS    FAIL          450 NOT ALIGNED   FAIL
+  Span A/B: 33.995655303 / 30.972900766 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: False; row-ID timestamp backsteps A/B: 2852.890/2920.173 ms
+/turtle1/cmd_vel        340/340   PASS   PASS    FAIL           58 NOT ALIGNED   FAIL
+  Span A/B: 33.898632692 / 30.910165848 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/2837.254 ms
+/turtle2/cmd_vel        341/341   PASS   PASS    FAIL           58 NOT ALIGNED   FAIL
+  Span A/B: 33.999538223 / 30.964129936 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/2834.582 ms
+Total: 5589 / 5589
+Max global row-ID timestamp backstep A/B: 2853.055/2922.838 ms
+Timestamp backstep diagnostic: FAIL
+OVERALL: FAIL

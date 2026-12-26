@@ -1,0 +1,10 @@
+# Recording/replay helper only. The original Onramp containers remain source-built.
+FROM ros:humble-ros-base-jammy
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ros-humble-rosbag2 \
+    ros-humble-turtlesim \
+    python3-tk \
+    && rm -rf /var/lib/apt/lists/*
+ENV RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+WORKDIR /data

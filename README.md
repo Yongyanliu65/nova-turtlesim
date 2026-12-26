@@ -181,3 +181,33 @@ sudo docker compose logs --tail=100
 - NOVA Onramp Task: https://nova-utd.github.io/navigator/onboarding/onramp.html
 - ROS 2 Humble Documentation: https://docs.ros.org/en/humble/
 - Docker Documentation: https://docs.docker.com/
+
+## ROS 2 Robotic Data Recording and Replay Validation
+
+This follow-up experiment evaluates the fidelity of recording
+and replaying four ROS 2 Turtlesim topics.
+
+The original Bag A and Bag B each contain 5,589 messages.
+Per-topic message counts and exact serialized payload
+multisets match.
+
+However, strict chronological sequence comparisons fail,
+and timestamp anomalies require further investigation.
+
+Repeated mitigation attempts did not establish strict
+replay fidelity. Disk-write latency and asynchronous
+message processing remain possible explanations rather
+than confirmed root causes.
+
+### Documentation and Results
+
+- [Experiment Protocol](docs/rosbag_validation.md)
+- [Experiment Results and Attempt Log](results/rosbag_validation/attempts.md)
+- [Strict Validation Report](results/rosbag_validation/original_pair/verification.txt)
+- [Strict Validation Script](scripts/verify_bags_strict.py)
+
+### Conclusion
+
+Successful recording, replay, and payload preservation
+were demonstrated. Strict message-order and timing
+fidelity remain unresolved.
