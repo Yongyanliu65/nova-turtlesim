@@ -1,0 +1,23 @@
+A: results/rosbag_validation/trial_02/experiment_A | B: results/rosbag_validation/trial_02/experiment_B
+Thresholds (ms): {'mean_interval_ms': 10, 'max_interval_ms': 100, 'max_relative_time_ms': 250}
+Topic                 Count A/B    Count  Content Order  Misordered  Timing        Result
+/turtle1/pose          4597/4597  PASS   PASS    PASS            0 PASS          PASS
+  Span A/B: 73.53634808 / 73.536346044 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/0.000 ms
+  Mean/max interval error, maximum relative-time error: 0.109/1.708/1.831 ms
+/turtle2/pose          4598/4598  PASS   PASS    PASS            0 PASS          PASS
+  Span A/B: 73.543275487 / 73.543176225 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/0.000 ms
+  Mean/max interval error, maximum relative-time error: 0.101/1.309/1.106 ms
+/turtle1/cmd_vel        735/735   PASS   PASS    PASS            0 PASS          PASS
+  Span A/B: 73.400625752 / 73.400785 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/0.000 ms
+  Mean/max interval error, maximum relative-time error: 0.086/1.148/1.149 ms
+/turtle2/cmd_vel        736/736   PASS   PASS    PASS            0 PASS          PASS
+  Span A/B: 73.499608235 / 73.499582062 s; missing/extra payload occurrences: 0/0
+  Row-ID payload order equal: True; row-ID timestamp backsteps A/B: 0.000/0.000 ms
+  Mean/max interval error, maximum relative-time error: 0.078/1.200/1.187 ms
+Total: 10666 / 10666
+Max global row-ID timestamp backstep A/B: 0.000/0.000 ms
+Timestamp backstep diagnostic: PASS
+OVERALL: PASS

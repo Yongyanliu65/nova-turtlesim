@@ -1,0 +1,11 @@
+test_absolute_clock_offset_is_ignored (test_verify_bags_strict.VerifyTests) ... ok
+test_bad_timing (test_verify_bags_strict.VerifyTests) ... ok
+test_empty_is_not_pass (test_verify_bags_strict.VerifyTests) ... ok
+test_equal_multiset_does_not_imply_order (test_verify_bags_strict.VerifyTests) ... ok
+test_missing_duplicate (test_verify_bags_strict.VerifyTests) ... ok
+test_single_message_cannot_validate_timing (test_verify_bags_strict.VerifyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
