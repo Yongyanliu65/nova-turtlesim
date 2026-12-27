@@ -1,0 +1,20 @@
+
+=== CLOCK PROBE REPORT ===
+Database: results/clock_probe/E1/bag/bag_0.db3
+Messages: 3797
+First sequence: 0
+Last sequence: 3796
+Sequence gaps: 0
+Missing unique IDs: 0
+Sequence backsteps: 0
+Adjacent duplicates: 0
+Total duplicate IDs: 0
+Realtime backsteps: 0
+Monotonic backsteps: 0
+Bag timestamp backsteps: 0
+Clock step candidates: 0
+Maximum clock error: 0.061 ms
+Maximum bag interval error: 1.282 ms
+realtime_ns span: 75.919795 s
+monotonic_ns span: 75.919799 s
+bag_ns span: 75.919760 s

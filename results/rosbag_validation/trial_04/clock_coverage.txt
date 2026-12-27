@@ -1,0 +1,13 @@
+=== trial_04 ===
+[2026-12-26T19:01:08.594403-06:00] Clock monitoring started
+[2026-12-26T19:08:00.516451-06:00] Monitoring stopped | duration=411.92s | samples=4111 | anomalies=0 | max_error=0.091 ms
+experiment_A
+  Messages: 21258
+  Start: 2026-12-26T19:01:58.540727-06:00
+  End:   2026-12-26T19:04:25.131982-06:00
+  Clock coverage: PASS
+experiment_B
+  Messages: 21258
+  Start: 2026-12-26T19:05:13.697901-06:00
+  End:   2026-12-26T19:07:40.289225-06:00
+  Clock coverage: PASS

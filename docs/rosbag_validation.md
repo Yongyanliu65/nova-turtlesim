@@ -247,3 +247,16 @@ The standardized image build and existing-data replay procedure have been locall
 Successful visualization and matching message counts do not establish strict ordering or timing fidelity.
 
 See the [visual replay observation report](../results/rosbag_validation/original_pair/replay_observation.md) for additional evidence and limitations.
+
+## Final Validation Results
+
+Three independent recording and replay trials have
+successfully passed strict validation.
+
+- [Experimental Summary](../results/rosbag_validation/summary.md)
+- [Trial 02](../results/rosbag_validation/trial_02/verification.txt)
+- [Trial 03](../results/rosbag_validation/trial_03/verification.txt)
+- [Trial 04](../results/rosbag_validation/trial_04/verification.txt)
+
+The original failed experiments are retained for
+diagnostic transparency and future investigation.
