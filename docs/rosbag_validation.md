@@ -21,7 +21,7 @@ From the project root (build the original project first if necessary):
 
 ```bash
 sudo docker build -t nova-turtlesim-bags -f docker/Dockerfile.bags .
-mkdir -p results/rosbag_validation/trial_02
+mkdir -p results/rosbag_validation/trial_new
 sudo docker compose up -d
 sudo docker compose ps
 ```
@@ -32,7 +32,7 @@ In a second WSL terminal, enter a helper container on the live domain:
 bash scripts/bag_shell.sh 42
 ros2 topic list -t
 ros2 bag record -s sqlite3 \
-  -o results/rosbag_validation/trial_02/experiment_A \
+  -o results/rosbag_validation/trial_new/experiment_A \
   --qos-profile-overrides-path reliable_qos.yaml \
   /turtle1/pose /turtle2/pose /turtle1/cmd_vel /turtle2/cmd_vel
 ```
@@ -291,7 +291,7 @@ Three independent recording and replay trials have
 successfully passed strict validation.
 
 - [Experimental Summary](../results/rosbag_validation/summary.md)
-- [Trial 02](../results/rosbag_validation/trial_02/verification.txt)
+- [Trial 02](../results/rosbag_validation/trial_new/verification.txt)
 - [Trial 03](../results/rosbag_validation/trial_03/verification.txt)
 - [Trial 04](../results/rosbag_validation/trial_04/verification.txt)
 

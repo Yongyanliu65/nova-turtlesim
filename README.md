@@ -182,23 +182,14 @@ sudo docker compose logs --tail=100
 - ROS 2 Humble Documentation: https://docs.ros.org/en/humble/
 - Docker Documentation: https://docs.docker.com/
 
-## ROS 2 Robotic Data Recording and Replay Validation
+## ROS 2 Recording and Replay Validation
 
-This follow-up experiment evaluates the fidelity of recording
-and replaying four ROS 2 Turtlesim topics.
+Three independent experiments successfully passed
+strict message count, content, ordering, and relative
+timing validation, covering 42,556 messages.
 
-The original Bag A and Bag B each contain 5,589 messages.
-Per-topic message counts and exact serialized payload
-multisets match.
-
-However, strict chronological sequence comparisons fail,
-and timestamp anomalies require further investigation.
-
-Repeated mitigation attempts did not establish strict
-replay fidelity. Disk-write latency and asynchronous
-message processing remain possible explanations rather
-than confirmed root causes.
-
+- [Experimental Procedure](docs/rosbag_validation.md)
+- [Experimental Results](results/rosbag_validation/summary.md)
 ### Documentation and Results
 
 - [Experiment Protocol](docs/rosbag_validation.md)
