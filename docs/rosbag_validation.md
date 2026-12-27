@@ -15,7 +15,7 @@ Docker Compose, and two cooperating Turtlesim containers on ROS domain 42.
 The following supplemental helper provides a reproducible Humble bag
 environment independently of the source-built simulator. It uses the official
 Humble binary image; the simulator's source-built Docker images are unchanged.
-The helper and GUI commands still require local runtime validation.
+The helper image build, dependency checks, bag inspection, and visual replay have been locally validated.
 
 From the project root (build the original project first if necessary):
 
@@ -181,62 +181,61 @@ precisely. A wall-clock vs monotonic-clock monitor is also supplied
 (`python3 scripts/watch_clock.py`); neither diagnostic has been run on the
 experimenter's PC as part of this offline review.
 
-**Conclusion: partial success.** Recording and replay payload preservation
-are demonstrated by the original pair; strict order and timing fidelity are
-not demonstrated. Independent documented repetitions (three) and actual
-replay observations remain required for full sign-off. A reproducibility
-procedure is now provided, but no clean-environment runtime pass is claimed.
+**Conclusion: partial success.** Recording, replay, payload preservation, and historical pose visualization are demonstrated by the original pair. Strict order and timing fidelity are not demonstrated. The standardized helper image has been successfully built and the existing-data replay procedure has been locally validated. Three independent documented recording and rerecording trials remain required for full sign-off.
 
 ## Visual Replay Reproduction
 
-The existing `nova-with-bag` Docker image contains two ROS 2 Humble environments. Both must be sourced to make rosbag2, geometry_msgs, and turtlesim available.
+The standardized `nova-turtlesim-bags` helper image provides all required ROS 2 Humble dependencies without mixing separate ROS installations.
 
-Stop the original simulation before replay:
+From the project root, build the helper image and stop the original simulation:
 
 ```bash
 cd ~/projects/nova-turtlesim
+sudo docker build -t nova-turtlesim-bags -f docker/Dockerfile.bags .
 sudo docker compose down
 ```
 
-### Terminal 1: Start the Read-Only Replay Viewer
+### Terminal 1: Start the Replay Viewer
 
 ```bash
-sudo docker run --rm -it \
-  --network host --ipc host \
-  -e ROS_DOMAIN_ID=43 \
-  -e ROS_LOCALHOST_ONLY=0 \
-  -e DISPLAY="$DISPLAY" \
-  -v /tmp/.X11-unix:/tmp/.X11-unix \
-  -v "$PWD:/data:ro" \
-  -w /data \
-  nova-with-bag bash -c '
-    source /opt/ros/humble/setup.bash
-    source /opt/ros2_humble/install/local_setup.bash
-    python3 scripts/replay_viewer.py
-  '
+bash scripts/bag_shell.sh 43
+python3 scripts/replay_viewer.py
 ```
 
 ### Terminal 2: Replay Bag A
 
 ```bash
-sudo docker run --rm -it \
-  --network host --ipc host \
-  -e ROS_DOMAIN_ID=43 \
-  -e ROS_LOCALHOST_ONLY=0 \
-  -v "$PWD:/data:ro" \
-  -w /data \
-  nova-with-bag bash -c '
-    source /opt/ros/humble/setup.bash
-    source /opt/ros2_humble/install/local_setup.bash
-    ros2 bag play experiment_A \
-      --start-paused \
-      --qos-profile-overrides-path reliable_qos.yaml
-  '
+bash scripts/bag_shell.sh 43
+
+ros2 bag play experiment_A \
+  --start-paused \
+  --rate 1.0 \
+  --qos-profile-overrides-path reliable_qos.yaml
 ```
 
 Press SPACE in Terminal 2 to resume playback.
 
-The replay uses ROS Domain ID 43 to isolate historical data from the original simulation. The project directory is mounted as read-only to protect the recorded data.
+ROS Domain ID 43 isolates the replay from the original simulation. The visualization node subscribes to historical pose messages without publishing replacement poses or control commands.
+
+### Runtime Validation
+
+On December 26, 2026, the standardized helper image was successfully built from the supplied Dockerfile.
+
+The following checks were completed:
+
+- ROS 2 bag CLI availability.
+- Availability of geometry_msgs, turtlesim, rclpy, and Tkinter.
+- Successful reading of both original bags, each containing 5,589 messages.
+- Visual replay of historical pose data.
+- Reproduction of the strict validation failure using the original bag pair.
+
+The original visual replay received 2,454 pose messages for each turtle, totaling 4,908 messages.
+
+Successful visualization and matching message counts do not establish strict ordering or timing fidelity.
+
+See the [visual replay observation report](../results/rosbag_validation/original_pair/replay_observation.md) for recorded evidence.
+
+The standardized image build and existing-data replay procedure have been locally validated. Full independent recording and rerecording trials in a clean environment remain outstanding.
 
 ### Observed Results
 
