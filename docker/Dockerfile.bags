@@ -8,3 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 ENV RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 WORKDIR /data
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-matplotlib python3-yaml \
+    && rm -rf /var/lib/apt/lists/*

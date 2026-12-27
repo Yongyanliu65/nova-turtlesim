@@ -1,0 +1,15 @@
+Bag A:
+  Integrity validation: PASS
+  JSON reproducibility: PASS
+  CSV reproducibility: PASS
+  CSV row counts: PASS
+  Plot regeneration: PASS
+  Original bag SHA-256 integrity: PASS
+Bag B:
+  Integrity validation: PASS
+  JSON reproducibility: PASS
+  CSV reproducibility: PASS
+  CSV row counts: PASS
+  Plot regeneration: PASS
+  Original bag SHA-256 integrity: PASS
+OVERALL: PASS

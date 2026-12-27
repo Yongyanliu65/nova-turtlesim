@@ -1,0 +1,6 @@
+ROS_DISTRO=humble
+Python 3.10.12
+rosbag2_py: OK
+rclpy: OK
+Pose: OK
+Twist: OK

@@ -202,3 +202,16 @@ timing validation, covering 42,556 messages.
 Successful recording, replay, and payload preservation
 were demonstrated. Strict message-order and timing
 fidelity remain unresolved.
+
+## STEP 2: ROS 2 Bag Data Analysis
+
+Python-based ROS 2 data analysis with message
+deserialization, timing statistics, trajectory
+visualization, and automated integrity validation.
+
+All six automated tests and twelve reproducibility
+and integrity checks passed.
+
+- [Experiment Documentation](docs/bag_data_analysis.md)
+- [Analysis Results](results/bag_analysis/trial_02/)
+- [Analysis Script](scripts/analyze_turtle_bag.py)

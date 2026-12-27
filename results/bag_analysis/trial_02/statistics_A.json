@@ -1,0 +1,119 @@
+{
+  "bag": "results/rosbag_validation/trial_02/experiment_A",
+  "decoded_messages": 10666,
+  "duration_s": 73.543332065,
+  "global_storage_backsteps": 0,
+  "integrity": {
+    "checks": {
+      "all_messages_decoded": true,
+      "duration_matches_within_1ms": true,
+      "no_unknown_topics": true,
+      "per_topic_counts_match": true,
+      "positive_duration": true,
+      "positive_topic_durations": true,
+      "required_topics_present": true,
+      "total_count_matches": true
+    },
+    "duration_error_ns": 0,
+    "metadata_total_messages": 10666,
+    "status": "PASS"
+  },
+  "topics": {
+    "/turtle1/cmd_vel": {
+      "decoded_count": 735,
+      "duplicate_timestamps": 0,
+      "duration_s": 73.400625752,
+      "end_ns": 1798332116728283930,
+      "first_message": {
+        "angular_x": 0.0,
+        "angular_y": 0.0,
+        "angular_z": 0.0,
+        "linear_x": 0.0,
+        "linear_y": 0.0,
+        "linear_z": 0.0,
+        "timestamp_ns": 1798332043327658178
+      },
+      "max_interval_ms": 106.938911,
+      "mean_interval_ms": 100.00085252316076,
+      "median_interval_ms": 99.99538799999999,
+      "message_count": 735,
+      "min_interval_ms": 94.795266,
+      "reader_timestamp_backsteps": 0,
+      "start_ns": 1798332043327658178,
+      "storage_timestamp_backsteps": 0,
+      "type": "geometry_msgs/msg/Twist"
+    },
+    "/turtle1/pose": {
+      "decoded_count": 4597,
+      "duplicate_timestamps": 0,
+      "duration_s": 73.53634808,
+      "end_ns": 1798332116794130088,
+      "first_message": {
+        "angular_velocity": 0.0,
+        "linear_velocity": 0.0,
+        "theta": 0.0,
+        "timestamp_ns": 1798332043257782008,
+        "x": 5.544444561004639,
+        "y": 5.544444561004639
+      },
+      "max_interval_ms": 17.413259,
+      "mean_interval_ms": 16.000075735422108,
+      "median_interval_ms": 15.9893915,
+      "message_count": 4597,
+      "min_interval_ms": 14.493819,
+      "reader_timestamp_backsteps": 0,
+      "start_ns": 1798332043257782008,
+      "storage_timestamp_backsteps": 0,
+      "type": "turtlesim/msg/Pose"
+    },
+    "/turtle2/cmd_vel": {
+      "decoded_count": 736,
+      "duplicate_timestamps": 0,
+      "duration_s": 73.499608235,
+      "end_ns": 1798332116780076921,
+      "first_message": {
+        "angular_x": 0.0,
+        "angular_y": 0.0,
+        "angular_z": 1.3734410759802529e-06,
+        "linear_x": 0.034869717929526575,
+        "linear_y": 0.0,
+        "linear_z": 0.0,
+        "timestamp_ns": 1798332043280468686
+      },
+      "max_interval_ms": 101.217308,
+      "mean_interval_ms": 99.99946698639455,
+      "median_interval_ms": 100.01147,
+      "message_count": 736,
+      "min_interval_ms": 98.78781,
+      "reader_timestamp_backsteps": 0,
+      "start_ns": 1798332043280468686,
+      "storage_timestamp_backsteps": 0,
+      "type": "geometry_msgs/msg/Twist"
+    },
+    "/turtle2/pose": {
+      "decoded_count": 4598,
+      "duplicate_timestamps": 0,
+      "duration_s": 73.543275487,
+      "end_ns": 1798332116794073510,
+      "first_message": {
+        "angular_velocity": -2.0926499644247087e-07,
+        "linear_velocity": 0.03940968960523605,
+        "theta": 1.9606577157974243,
+        "timestamp_ns": 1798332043250798023,
+        "x": 5.745997905731201,
+        "y": 5.053919792175293
+      },
+      "max_interval_ms": 17.603729,
+      "mean_interval_ms": 15.998102128997171,
+      "median_interval_ms": 15.992288,
+      "message_count": 4598,
+      "min_interval_ms": 7.196601,
+      "reader_timestamp_backsteps": 0,
+      "start_ns": 1798332043250798023,
+      "storage_timestamp_backsteps": 0,
+      "type": "turtlesim/msg/Pose"
+    }
+  },
+  "total_messages": 10666,
+  "unknown_topics": {}
+}

@@ -1,0 +1,15 @@
+test_bag_A (test_analyze_turtle_bag.BagAnalysisTests) ... [INFO] [1798403384.719652638] [rosbag2_storage]: Opened database '/data/results/rosbag_validation/trial_02/experiment_A/experiment_A_0.db3' for READ_ONLY.
+ok
+test_bag_B (test_analyze_turtle_bag.BagAnalysisTests) ... [INFO] [1798403385.123120069] [rosbag2_storage]: Opened database '/data/results/rosbag_validation/trial_02/experiment_B/experiment_B_0.db3' for READ_ONLY.
+ok
+test_invalid_path (test_analyze_turtle_bag.BagAnalysisTests) ... ok
+test_repeatability (test_analyze_turtle_bag.BagAnalysisTests) ... [INFO] [1798403385.492593649] [rosbag2_storage]: Opened database '/data/results/rosbag_validation/trial_02/experiment_A/experiment_A_0.db3' for READ_ONLY.
+[INFO] [1798403385.575630482] [rosbag2_storage]: Opened database '/data/results/rosbag_validation/trial_02/experiment_A/experiment_A_0.db3' for READ_ONLY.
+ok
+test_timestamp_anomalies (test_analyze_turtle_bag.BagAnalysisTests) ... ok
+test_timing_statistics (test_analyze_turtle_bag.BagAnalysisTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.947s
+
+OK
