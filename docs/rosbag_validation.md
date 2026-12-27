@@ -30,7 +30,7 @@ In a second WSL terminal, enter a helper container on the live domain:
 
 ```bash
 bash scripts/bag_shell.sh 42
-ros2 topic list -t
+ros2 topic list -t | tee results/rosbag_validation/trial_new/topics_live.txt
 ros2 bag record -s sqlite3 \
   -o results/rosbag_validation/trial_new/experiment_A \
   --qos-profile-overrides-path reliable_qos.yaml \
@@ -41,8 +41,8 @@ Wait for the four subscriptions to be established. Operate Turtlesim for
 30–40 seconds, then Ctrl+C to finalize A. Save the bag information:
 
 ```bash
-ros2 bag info results/rosbag_validation/trial_02/experiment_A \
-  | tee results/rosbag_validation/trial_02/info_A.txt
+ros2 bag info results/rosbag_validation/trial_new/experiment_A \
+  | tee results/rosbag_validation/trial_new/info_A.txt
 exit
 ```
 
@@ -55,7 +55,7 @@ Player terminal:
 ```bash
 bash scripts/bag_shell.sh 43
 ros2 node list
-ros2 bag play results/rosbag_validation/trial_02/experiment_A \
+ros2 bag play results/rosbag_validation/trial_new/experiment_A \
   --start-paused --rate 1.0 \
   --qos-profile-overrides-path reliable_qos.yaml
 ```
@@ -64,8 +64,9 @@ Recorder terminal:
 
 ```bash
 bash scripts/bag_shell.sh 43
+ros2 topic list -t | tee results/rosbag_validation/trial_new/topics_replay.txt
 ros2 bag record -s sqlite3 \
-  -o results/rosbag_validation/trial_02/experiment_B \
+  -o results/rosbag_validation/trial_new/experiment_B \
   --qos-profile-overrides-path reliable_qos.yaml \
   /turtle1/pose /turtle2/pose /turtle1/cmd_vel /turtle2/cmd_vel
 ```
@@ -75,8 +76,8 @@ Keep the replay rate at 1.0 during a nominal fidelity trial. When playback
 finishes, wait briefly for pending data to drain, Ctrl+C the recorder, then:
 
 ```bash
-ros2 bag info results/rosbag_validation/trial_02/experiment_B \
-  | tee results/rosbag_validation/trial_02/info_B.txt
+ros2 bag info results/rosbag_validation/trial_new/experiment_B \
+  | tee results/rosbag_validation/trial_new/info_B.txt
 exit
 ```
 
@@ -108,12 +109,12 @@ For a new trial:
 
 ```bash
 python3 scripts/verify_bags_strict.py \
-  results/rosbag_validation/trial_02/experiment_A \
-  results/rosbag_validation/trial_02/experiment_B \
-  --json results/rosbag_validation/trial_02/verification.json \
-  > results/rosbag_validation/trial_02/verification.txt
+  results/rosbag_validation/trial_new/experiment_A \
+  results/rosbag_validation/trial_new/experiment_B \
+  --json results/rosbag_validation/trial_new/verification.json \
+  > results/rosbag_validation/trial_new/verification.txt
 status=$?
-cat results/rosbag_validation/trial_02/verification.txt
+cat results/rosbag_validation/trial_new/verification.txt
 echo "Validator exit status: $status"
 ```
 
@@ -291,9 +292,31 @@ Three independent recording and replay trials have
 successfully passed strict validation.
 
 - [Experimental Summary](../results/rosbag_validation/summary.md)
-- [Trial 02](../results/rosbag_validation/trial_new/verification.txt)
+- [Trial 02](../results/rosbag_validation/trial_02/verification.txt)
 - [Trial 03](../results/rosbag_validation/trial_03/verification.txt)
 - [Trial 04](../results/rosbag_validation/trial_04/verification.txt)
 
 The original failed experiments are retained for
 diagnostic transparency and future investigation.
+
+## Local Reproduction Validation
+
+The standardized Docker image was successfully rebuilt
+using the documented Dockerfile.
+
+A new recording containing 9,744 messages across all
+four target topics was successfully captured.
+
+The recorded trajectories were successfully replayed
+and visualized using the standardized helper container.
+
+Evidence:
+
+- [Docker build log](../results/rosbag_validation/trial_new/build.log)
+- [Topic list](../results/rosbag_validation/trial_new/topics_live.txt)
+- [Bag information](../results/rosbag_validation/trial_new/info_A.txt)
+- [Replay screenshot](../results/rosbag_validation/trial_new/replay.png)
+
+This run validates the local build-to-replay workflow.
+Strict recording and rerecording fidelity was separately
+demonstrated in Trials 02, 03, and 04.

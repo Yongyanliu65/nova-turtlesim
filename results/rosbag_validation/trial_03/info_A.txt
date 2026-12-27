@@ -1,0 +1,13 @@
+
+Files:             experiment_A_0.db3
+Bag size:          698.4 KiB
+Storage id:        sqlite3
+Duration:          73.311253336s
+Start:             Dec 27 2026 00:51:01.588351777 (1798332661.588351777)
+End:               Dec 27 2026 00:52:14.899605113 (1798332734.899605113)
+Messages:          10632
+Topic information: Topic: /turtle1/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 733 | Serialization Format: cdr
+                   Topic: /turtle1/pose | Type: turtlesim/msg/Pose | Count: 4583 | Serialization Format: cdr
+                   Topic: /turtle2/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 733 | Serialization Format: cdr
+                   Topic: /turtle2/pose | Type: turtlesim/msg/Pose | Count: 4583 | Serialization Format: cdr
+
