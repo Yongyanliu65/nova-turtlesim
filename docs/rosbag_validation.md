@@ -157,31 +157,59 @@ zero packet loss during original capture or deterministic replay.
 See [original evidence](../results/rosbag_validation/original_pair/verification.txt)
 and [method/attempt records](../results/rosbag_validation/attempts.md).
 
-## Investigation and limitations
+## Investigation and Limitations
 
-The experimenter reports trying repeated runs, slower recording/playback
-conditions, reliable QoS and forced ordering, without achieving a strict
-sequence pass. Exact commands, settings, run IDs, output counts and timings
-for these extra attempts have not been supplied for this audit. The original
-pair is independently verified; additional trials should be documented from
-actual artifacts, not inferred from this narrative.
+The original recording and replay experiment preserved
+message counts and serialized payload content but failed
+strict message ordering and relative timing validation.
 
-One working hypothesis is that recorder buffering, asynchronous write
-scheduling, timestamp assignment and neighboring-message ordering differences
-influence the stored chronology. The current evidence does not isolate disk
-write latency as the cause. Storage row order, reception timestamps and
-source publication order are different observations, and the recorded Pose
-and Twist messages do not provide a unique source sequence number.
+Database analysis identified timestamp regressions of
+approximately 2.8–2.9 seconds in the original bags.
 
-A follow-up controlled diagnostic could publish messages with explicit
-monotonically increasing sequence IDs and source timestamps, track observed
-arrival order at the subscriber, and compare those IDs in each bag. This
-would distinguish loss, duplication, reordering and clock effects more
-precisely. A wall-clock vs monotonic-clock monitor is also supplied
-(`python3 scripts/watch_clock.py`); neither diagnostic has been run on the
-experimenter's PC as part of this offline review.
+Several potential contributing factors were investigated:
 
-**Conclusion: partial success.** Recording, replay, payload preservation, and historical pose visualization are demonstrated by the original pair. Strict order and timing fidelity are not demonstrated. The standardized helper image has been successfully built and the existing-data replay procedure has been locally validated. Three independent documented recording and rerecording trials remain required for full sign-off.
+- Recorder buffering and asynchronous storage writes.
+- WSL2 and Windows system clock synchronization.
+- Mixed source-built and binary ROS 2 runtime libraries.
+- Fast DDS transport and shared-memory communication.
+- QoS configuration and message delivery reliability.
+
+The experimental environment was subsequently improved
+through a dedicated binary ROS 2 Humble image, UDP-only
+Fast DDS transport, consistent QoS configuration, and
+isolated recording and replay domains.
+
+Three independent experiments (Trial 02, Trial 03, and
+Trial 04) successfully passed strict validation,
+covering a total of 42,556 messages.
+
+All three experiments demonstrated:
+
+- Identical message counts.
+- Identical serialized payload content.
+- Identical per-topic message sequences.
+- Relative timing errors within predefined thresholds.
+- Zero recorded timestamp regressions.
+
+The maximum relative timing errors were 1.831 ms,
+16.533 ms, and 2.336 ms, respectively.
+
+Additional clock monitoring and sequence-based diagnostic
+experiments were performed without detecting timestamp
+regressions or sequence gaps in the monitored runs.
+
+The exact root cause of the original historical failures
+has not been conclusively established. The successful
+results demonstrate that the revised workflow satisfies
+the experimental validation criteria under the tested
+conditions.
+
+Independent reproduction on a separate clean machine
+and further historical root-cause analysis remain
+future work.
+
+See [Experimental Summary](../results/rosbag_validation/summary.md)
+for detailed results.
 
 ## Visual Replay Reproduction
 
@@ -235,7 +263,16 @@ Successful visualization and matching message counts do not establish strict ord
 
 See the [visual replay observation report](../results/rosbag_validation/original_pair/replay_observation.md) for recorded evidence.
 
-The standardized image build and existing-data replay procedure have been locally validated. Full independent recording and rerecording trials in a clean environment remain outstanding.
+The standardized helper image, visual replay procedure,
+and complete recording and rerecording workflow have
+been successfully validated locally.
+
+Three independent recording and replay experiments
+passed strict message count, content, ordering, and
+relative timing validation.
+
+Independent reproduction on a separate clean machine
+remains future work.
 
 ### Observed Results
 
