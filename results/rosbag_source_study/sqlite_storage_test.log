@@ -1,0 +1,118 @@
+Internal ctest changing into directory: /study/build/rosbag2_storage_default_plugins
+UpdateCTestConfiguration  from :/study/build/rosbag2_storage_default_plugins/CTestConfiguration.ini
+Parse Config file:/study/build/rosbag2_storage_default_plugins/CTestConfiguration.ini
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :/study/build/rosbag2_storage_default_plugins/CTestConfiguration.ini
+Parse Config file:/study/build/rosbag2_storage_default_plugins/CTestConfiguration.ini
+Test project /study/build/rosbag2_storage_default_plugins
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: test_sqlite_storage
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/study/build/rosbag2_storage_default_plugins/test_results/rosbag2_storage_default_plugins/test_sqlite_storage.gtest.xml" "--package-name" "rosbag2_storage_default_plugins" "--output-file" "/study/build/rosbag2_storage_default_plugins/ament_cmake_gmock/test_sqlite_storage.txt" "--command" "/study/build/rosbag2_storage_default_plugins/test_sqlite_storage" "--gtest_output=xml:/study/build/rosbag2_storage_default_plugins/test_results/rosbag2_storage_default_plugins/test_sqlite_storage.gtest.xml"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/study/build/rosbag2_storage_default_plugins':
+2:  - /study/build/rosbag2_storage_default_plugins/test_sqlite_storage --gtest_output=xml:/study/build/rosbag2_storage_default_plugins/test_results/rosbag2_storage_default_plugins/test_sqlite_storage.gtest.xml
+2: Running main() from gmock_main.cc
+2: [==========] Running 21 tests from 2 test suites.
+2: [----------] Global test environment set-up.
+2: [----------] 20 tests from StorageTestFixture
+2: [ RUN      ] StorageTestFixture.string_messages_are_written_and_read_to_and_from_sqlite3_storage
+2: [INFO] [1798511592.209258314] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_rxaORW/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.210030072] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_rxaORW/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.string_messages_are_written_and_read_to_and_from_sqlite3_storage (3 ms)
+2: [ RUN      ] StorageTestFixture.has_next_return_false_if_there_are_no_more_messages
+2: [INFO] [1798511592.211090049] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_1eoMpP/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.211598867] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_1eoMpP/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.has_next_return_false_if_there_are_no_more_messages (1 ms)
+2: [ RUN      ] StorageTestFixture.get_next_returns_messages_in_timestamp_order
+2: [INFO] [1798511592.212426522] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_tEzoRi/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.212889853] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_tEzoRi/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.get_next_returns_messages_in_timestamp_order (2 ms)
+2: [ RUN      ] StorageTestFixture.read_next_returns_filtered_messages
+2: [INFO] [1798511592.213827998] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_ilr0IW/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.214479378] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_ilr0IW/rosbag.db3' for READ_ONLY.
+2: [INFO] [1798511592.214743670] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_ilr0IW/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.read_next_returns_filtered_messages (1 ms)
+2: [ RUN      ] StorageTestFixture.get_all_topics_and_types_returns_the_correct_vector
+2: [INFO] [1798511592.215617242] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_5mBTKz/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.215837321] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_5mBTKz/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.get_all_topics_and_types_returns_the_correct_vector (2 ms)
+2: [ RUN      ] StorageTestFixture.get_metadata_returns_correct_struct
+2: [INFO] [1798511592.216730981] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_7s4lTo/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.217338307] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_7s4lTo/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.get_metadata_returns_correct_struct (1 ms)
+2: [ RUN      ] StorageTestFixture.get_metadata_returns_correct_struct_for_prefoxy_db_schema
+2: [INFO] [1798511592.218477364] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_3XlBpO/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.get_metadata_returns_correct_struct_for_prefoxy_db_schema (1 ms)
+2: [ RUN      ] StorageTestFixture.messages_readable_for_prefoxy_db_schema
+2: [INFO] [1798511592.220205181] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_FHnorT/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.messages_readable_for_prefoxy_db_schema (2 ms)
+2: [ RUN      ] StorageTestFixture.get_db_schema_version_returns_correct_value
+2: [INFO] [1798511592.221132235] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_k1WfxG/rosbag.db3' for READ_WRITE.
+2: [       OK ] StorageTestFixture.get_db_schema_version_returns_correct_value (1 ms)
+2: [ RUN      ] StorageTestFixture.get_recorded_ros_distro_returns_correct_value
+2: [INFO] [1798511592.222093634] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_KKRQ9H/rosbag.db3' for READ_WRITE.
+2: [       OK ] StorageTestFixture.get_recorded_ros_distro_returns_correct_value (1 ms)
+2: [ RUN      ] StorageTestFixture.check_backward_compatibility_with_schema_version_2
+2: [INFO] [1798511592.223133182] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_LXh91l/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.check_backward_compatibility_with_schema_version_2 (1 ms)
+2: [ RUN      ] StorageTestFixture.get_metadata_returns_correct_struct_if_no_messages
+2: [INFO] [1798511592.223956799] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_xMyryv/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.224406044] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_xMyryv/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.get_metadata_returns_correct_struct_if_no_messages (1 ms)
+2: [ RUN      ] StorageTestFixture.remove_topics_and_types_returns_the_empty_vector
+2: [INFO] [1798511592.225474947] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_B4va1V/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.225731876] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_B4va1V/rosbag.db3' for READ_ONLY.
+2: [       OK ] StorageTestFixture.remove_topics_and_types_returns_the_empty_vector (1 ms)
+2: [ RUN      ] StorageTestFixture.get_storage_identifier_returns_sqlite3
+2: [       OK ] StorageTestFixture.get_storage_identifier_returns_sqlite3 (1 ms)
+2: [ RUN      ] StorageTestFixture.get_relative_file_path_returns_db_name_with_ext
+2: [INFO] [1798511592.227098116] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_f0Z7Ff/rosbag.db3' for READ_WRITE.
+2: [INFO] [1798511592.227283138] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_f0Z7Ff/rosbag.db3' for READ_ONLY.
+2: [INFO] [1798511592.227525008] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_f0Z7Ff/rosbag.db3' for APPEND.
+2: [       OK ] StorageTestFixture.get_relative_file_path_returns_db_name_with_ext (1 ms)
+2: [ RUN      ] StorageTestFixture.loads_config_file
+2: [INFO] [1798511592.228517967] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_XJ5sSj/rosbag.db3' for READ_WRITE.
+2: [       OK ] StorageTestFixture.loads_config_file (1 ms)
+2: [ RUN      ] StorageTestFixture.storage_configuration_file_applies_over_storage_preset_profile
+2: [INFO] [1798511592.229447396] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_fF9s5H/rosbag.db3' for READ_WRITE.
+2: [       OK ] StorageTestFixture.storage_configuration_file_applies_over_storage_preset_profile (1 ms)
+2: [ RUN      ] StorageTestFixture.storage_preset_profile_applies_over_defaults
+2: [INFO] [1798511592.243431563] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_2JpZX9/rosbag.db3' for READ_WRITE.
+2: [       OK ] StorageTestFixture.storage_preset_profile_applies_over_defaults (22 ms)
+2: [ RUN      ] StorageTestFixture.throws_on_invalid_pragma_in_config_file
+2: [       OK ] StorageTestFixture.throws_on_invalid_pragma_in_config_file (1 ms)
+2: [ RUN      ] StorageTestFixture.does_not_throw_on_message_too_big
+2: [INFO] [1798511592.252894357] [rosbag2_storage]: Opened database '/tmp/tmp_test_dir_Hd5J7G/rosbag.db3' for READ_WRITE.
+2: [WARN] [1798511592.253213053] [rosbag2_storage]: Message on topic '/too_big_message' of size '1009' bytes failed to write because it exceeds the maximum size sqlite can store ('1000' bytes): Error when binding SQL parameter 3. SQLite error (18): string or blob too big
+2: [       OK ] StorageTestFixture.does_not_throw_on_message_too_big (1 ms)
+2: [----------] 20 tests from StorageTestFixture (46 ms total)
+2: 
+2: [----------] 1 test from StoragePresetProfileValidation
+2: [ RUN      ] StoragePresetProfileValidation.parse_storage_preset_profile_works
+2: [       OK ] StoragePresetProfileValidation.parse_storage_preset_profile_works (0 ms)
+2: [----------] 1 test from StoragePresetProfileValidation (0 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 21 tests from 2 test suites ran. (46 ms total)
+2: [  PASSED  ] 21 tests.
+2: -- run_test.py: return code 0
+2: -- run_test.py: inject classname prefix into gtest result file '/study/build/rosbag2_storage_default_plugins/test_results/rosbag2_storage_default_plugins/test_sqlite_storage.gtest.xml'
+2: -- run_test.py: verify result file '/study/build/rosbag2_storage_default_plugins/test_results/rosbag2_storage_default_plugins/test_sqlite_storage.gtest.xml'
+1/1 Test #2: test_sqlite_storage ..............   Passed    0.16 sec
+
+The following tests passed:
+	test_sqlite_storage
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gmock    =   0.16 sec*proc (1 test)
+
+Total Test time (real) =   0.16 sec

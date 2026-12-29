@@ -1,4 +1,4 @@
-# STEP 3: ROS 2 Rosbag2 Source Code Study
+# STEP 3: Rosbag2 Humble Source Study and Targeted Storage-Layer Validation
 
 ## 1. Environment and Source Version
 
@@ -257,14 +257,28 @@ rosbag2 project under its Apache-2.0 license.
 
 ## 9. Conclusion
 
-The selected rosbag2 storage packages were successfully
-compiled from the pinned Humble source release.
+This study completed a source-level investigation of the
+rosbag2 recording and playback pipelines, together with a
+targeted source build of the Humble storage layer.
+
+Three storage-related and supporting packages were built:
+
+- rosbag2_test_common
+- rosbag2_storage
+- rosbag2_storage_default_plugins
 
 All 21 test cases in the selected upstream SQLite storage
 test target passed.
 
-The recording and playback pipelines, serialized message
-representation, SQLite storage behavior and timestamp-based
-playback ordering were examined.
+The rosbag2_cpp and rosbag2_transport components were
+examined at the source-code level but were not rebuilt
+or independently tested in this study.
 
-STEP 3 technical validation: PASS.
+The results validate the selected SQLite storage behavior
+within the scope of the executed tests. They do not establish
+end-to-end timing correctness for the entire rosbag2 system.
+
+The root cause of the earlier timestamp regressions remains
+unconfirmed.
+
+STEP 3 targeted storage-layer validation: PASS.
