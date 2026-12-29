@@ -1,0 +1,25 @@
+FROM nova-turtlesim-bags:latest
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    git \
+    python3-colcon-common-extensions \
+    ros-humble-ament-cmake \
+    ros-humble-ament-cmake-gtest \
+    ros-humble-ament-cmake-gmock \
+    ros-humble-ament-lint-auto \
+    ros-humble-ament-lint-common \
+    ros-humble-pluginlib \
+    ros-humble-rcpputils \
+    ros-humble-rcutils \
+    ros-humble-rclcpp \
+    ros-humble-sqlite3-vendor \
+    ros-humble-yaml-cpp-vendor \
+    libsqlite3-dev \
+    libyaml-cpp-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /study

@@ -1,0 +1,234 @@
+=== 1. CLI entry ===
+ros2bag/ros2bag/verb/record.py-265-        recorder = Recorder(args.log_level)
+ros2bag/ros2bag/verb/record.py-266-
+ros2bag/ros2bag/verb/record.py-267-        try:
+ros2bag/ros2bag/verb/record.py:268:            recorder.record(storage_options, record_options, args.node_name)
+ros2bag/ros2bag/verb/record.py-269-        except KeyboardInterrupt:
+ros2bag/ros2bag/verb/record.py-270-            pass
+ros2bag/ros2bag/verb/record.py-271-
+=== 2. Python-C++ binding ===
+rosbag2_py/src/rosbag2_py/_transport.cpp-171-  }
+rosbag2_py/src/rosbag2_py/_transport.cpp-172-};
+rosbag2_py/src/rosbag2_py/_transport.cpp-173-
+rosbag2_py/src/rosbag2_py/_transport.cpp:174:class Recorder
+rosbag2_py/src/rosbag2_py/_transport.cpp-175-{
+rosbag2_py/src/rosbag2_py/_transport.cpp-176-public:
+rosbag2_py/src/rosbag2_py/_transport.cpp-177-  explicit Recorder(const std::string & log_level = "info")
+--
+rosbag2_py/src/rosbag2_py/_transport.cpp-206-        record_options.rmw_serialization_format = std::string(rmw_get_serialization_format());
+rosbag2_py/src/rosbag2_py/_transport.cpp-207-      }
+rosbag2_py/src/rosbag2_py/_transport.cpp-208-
+rosbag2_py/src/rosbag2_py/_transport.cpp:209:      auto writer = rosbag2_transport::ReaderWriterFactory::make_writer(record_options);
+rosbag2_py/src/rosbag2_py/_transport.cpp:210:      auto recorder = std::make_shared<rosbag2_transport::Recorder>(
+rosbag2_py/src/rosbag2_py/_transport.cpp-211-        std::move(writer), storage_options, record_options, node_name);
+rosbag2_py/src/rosbag2_py/_transport.cpp:212:      recorder->record();
+rosbag2_py/src/rosbag2_py/_transport.cpp-213-
+rosbag2_py/src/rosbag2_py/_transport.cpp-214-      exec->add_node(recorder);
+rosbag2_py/src/rosbag2_py/_transport.cpp-215-      // Run exec->spin() in a separate thread, because we need to call exec->cancel() after
+=== 3. Recorder ===
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-156-    throw std::runtime_error("No serialization format specified!");
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-157-  }
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-158-
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:159:  writer_->open(
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-160-    storage_options_,
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-161-    {rmw_get_serialization_format(), record_options_.rmw_serialization_format});
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-162-
+--
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-357-void Recorder::subscribe_topic(const rosbag2_storage::TopicMetadata & topic)
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-358-{
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-359-  // Need to create topic in writer before we are trying to create subscription. Since in
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:360:  // callback for subscription we are calling writer_->write(bag_message); and it could happened
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:361:  // that callback called before we reached out the line: writer_->create_topic(topic)
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:362:  writer_->create_topic(topic);
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-363-
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-364-  Rosbag2QoS subscription_qos{subscription_qos_for_topic(topic.name)};
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-365-  auto subscription = create_subscription(topic.name, topic.type, subscription_qos);
+--
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-378-Recorder::create_subscription(
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-379-  const std::string & topic_name, const std::string & topic_type, const rclcpp::QoS & qos)
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-380-{
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:381:  auto subscription = this->create_generic_subscription(
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-382-    topic_name,
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-383-    topic_type,
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-384-    qos,
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-385-    [this, topic_name, topic_type](std::shared_ptr<rclcpp::SerializedMessage> message) {
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-386-      if (!paused_.load()) {
+rosbag2_transport/src/rosbag2_transport/recorder.cpp:387:        writer_->write(message, topic_name, topic_type, this->get_clock()->now());
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-388-      }
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-389-    });
+rosbag2_transport/src/rosbag2_transport/recorder.cpp-390-  return subscription;
+=== 4. Writer ===
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-85-  return writer_impl_->take_snapshot();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-86-}
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-87-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:88:void Writer::write(std::shared_ptr<rosbag2_storage::SerializedBagMessage> message)
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-89-{
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-90-  std::lock_guard<std::mutex> writer_lock(writer_mutex_);
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:91:  writer_impl_->write(message);
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-92-}
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-93-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:94:void Writer::write(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-95-  std::shared_ptr<rosbag2_storage::SerializedBagMessage> message,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-96-  const std::string & topic_name,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-97-  const std::string & type_name,
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-111-  write(message);
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-112-}
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-113-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:114:void Writer::write(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-115-  const rclcpp::SerializedMessage & message,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-116-  const std::string & topic_name,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-117-  const std::string & type_name,
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-119-{
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-120-  auto serialized_bag_message = std::make_shared<rosbag2_storage::SerializedBagMessage>();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-121-  serialized_bag_message->topic_name = topic_name;
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:122:  serialized_bag_message->time_stamp = time.nanoseconds();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-123-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:124:  serialized_bag_message->serialized_data = std::shared_ptr<rcutils_uint8_array_t>(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-125-    new rcutils_uint8_array_t,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-126-    [](rcutils_uint8_array_t * msg) {
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-127-      auto fini_return = rcutils_uint8_array_fini(msg);
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-140-  rcutils_allocator_t allocator = rcutils_get_default_allocator();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-141-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-142-  rcutils_ret_t ret = rcutils_uint8_array_init(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:143:    serialized_bag_message->serialized_data.get(),
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-144-    message.get_rcl_serialized_message().buffer_capacity,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-145-    &allocator);
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-146-  if (ret != RCUTILS_RET_OK) {
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-150-  }
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-151-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-152-  std::memcpy(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:153:    serialized_bag_message->serialized_data->buffer,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-154-    message.get_rcl_serialized_message().buffer,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-155-    message.get_rcl_serialized_message().buffer_length);
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-156-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:157:  serialized_bag_message->serialized_data->buffer_length =
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-158-    message.get_rcl_serialized_message().buffer_length;
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-159-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-160-  return write(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-161-    serialized_bag_message, topic_name, type_name, rmw_get_serialization_format());
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-162-}
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-163-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:164:void Writer::write(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-165-  std::shared_ptr<rclcpp::SerializedMessage> message,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-166-  const std::string & topic_name,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-167-  const std::string & type_name,
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-169-{
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-170-  auto serialized_bag_message = std::make_shared<rosbag2_storage::SerializedBagMessage>();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-171-  serialized_bag_message->topic_name = topic_name;
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:172:  serialized_bag_message->time_stamp = time.nanoseconds();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-173-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:174:  serialized_bag_message->serialized_data = std::shared_ptr<rcutils_uint8_array_t>(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-175-    new rcutils_uint8_array_t,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-176-    [](rcutils_uint8_array_t * msg) {
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-177-      auto fini_return = rcutils_uint8_array_fini(msg);
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-183-      }
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-184-    });
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-185-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:186:  *serialized_bag_message->serialized_data = message->release_rcl_serialized_message();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-187-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-188-  return write(serialized_bag_message, topic_name, type_name, rmw_get_serialization_format());
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-189-}
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-190-
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:191:void Writer::write(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-192-  std::shared_ptr<const rclcpp::SerializedMessage> message,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-193-  const std::string & topic_name,
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-194-  const std::string & type_name,
+--
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-196-{
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-197-  auto serialized_bag_message = std::make_shared<rosbag2_storage::SerializedBagMessage>();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-198-  serialized_bag_message->topic_name = topic_name;
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:199:  serialized_bag_message->time_stamp = time.nanoseconds();
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-200-  // point to actual data and keep reference to original message to avoid premature releasing
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp:201:  serialized_bag_message->serialized_data = std::shared_ptr<rcutils_uint8_array_t>(
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-202-    new rcutils_uint8_array_t(message->get_rcl_serialized_message()),
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-203-    [message](rcutils_uint8_array_t * data) {
+rosbag2_cpp/src/rosbag2_cpp/writer.cpp-204-      (void)message;
+=== 5. SequentialWriter ===
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-155-    }
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-156-    cache_consumer_ = std::make_unique<rosbag2_cpp::cache::CacheConsumer>(
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-157-      message_cache_,
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:158:      std::bind(&SequentialWriter::write_messages, this, std::placeholders::_1));
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-159-  }
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-160-
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-161-  init_metadata();
+--
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-329-  (void)split_bagfile_local();
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-330-}
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-331-
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:332:void SequentialWriter::write(std::shared_ptr<rosbag2_storage::SerializedBagMessage> message)
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-333-{
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-334-  if (!storage_) {
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-335-    throw std::runtime_error("Bag is not open. Call open() before writing.");
+--
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-376-  metadata_.files.back().message_count++;
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-377-  if (storage_options_.max_cache_size == 0u) {
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-378-    // If cache size is set to zero, we write to storage directly
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:379:    storage_->write(converted_msg);
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-380-    ++topic_information->message_count;
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-381-  } else {
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-382-    // Otherwise, use cache buffer
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:383:    message_cache_->push(converted_msg);
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-384-  }
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-385-}
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-386-
+--
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-452-  }
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-453-}
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-454-
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:455:void SequentialWriter::write_messages(
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-456-  const std::vector<std::shared_ptr<const rosbag2_storage::SerializedBagMessage>> & messages)
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-457-{
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-458-  if (messages.empty()) {
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-459-    return;
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-460-  }
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp:461:  storage_->write(messages);
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-462-  if (storage_options_.snapshot_mode) {
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-463-    // Update FileInformation about the last file in metadata in case of snapshot mode
+rosbag2_cpp/src/rosbag2_cpp/writers/sequential_writer.cpp-464-    const auto first_msg_timestamp = std::chrono::time_point<std::chrono::high_resolution_clock>(
+=== 6. SQLite storage ===
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-253-  active_transaction_ = false;
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-254-}
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-255-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:256:void SqliteStorage::write(std::shared_ptr<const rosbag2_storage::SerializedBagMessage> message)
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-257-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-258-  std::lock_guard<std::mutex> db_lock(database_write_mutex_);
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-259-  write_locked(message);
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-260-}
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-261-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:262:void SqliteStorage::write_locked(
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-263-  std::shared_ptr<const rosbag2_storage::SerializedBagMessage> message)
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-264-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-265-  if (!write_statement_) {
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-273-  }
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-274-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-275-  try {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:276:    write_statement_->bind(message->time_stamp, topic_entry->second, message->serialized_data);
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-277-  } catch (const SqliteException & exc) {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-278-    if (SQLITE_TOOBIG == exc.get_sqlite_return_code()) {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-279-      // Get the sqlite string/blob limit.
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-293-      throw;
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-294-    }
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-295-  }
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:296:  write_statement_->execute_and_reset();
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-297-}
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-298-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:299:void SqliteStorage::write(
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-300-  const std::vector<std::shared_ptr<const rosbag2_storage::SerializedBagMessage>> & messages)
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-301-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-302-  std::lock_guard<std::mutex> db_lock(database_write_mutex_);
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-428-void SqliteStorage::prepare_for_writing()
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-429-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-430-  write_statement_ = database_->prepare_statement(
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:431:    "INSERT INTO messages (timestamp, topic_id, data) VALUES (?, ?, ?);");
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-432-}
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-433-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-434-void SqliteStorage::prepare_for_reading()

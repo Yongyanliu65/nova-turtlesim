@@ -1,0 +1,18 @@
+ROS_DISTRO=humble
+Python 3.10.12
+=== Installed ROS packages ===
+ros-humble-ros2bag	0.15.17-1jammy.20261110.130621
+ros-humble-rosbag2	0.15.17-1jammy.20261110.133901
+ros-humble-rosbag2-compression	0.15.17-1jammy.20261110.123154
+ros-humble-rosbag2-compression-zstd	0.15.17-1jammy.20261110.123753
+ros-humble-rosbag2-cpp	0.15.17-1jammy.20261110.122023
+ros-humble-rosbag2-interfaces	0.15.17-1jammy.20261105.195941
+ros-humble-rosbag2-py	0.15.17-1jammy.20261110.130114
+ros-humble-rosbag2-storage	0.15.17-1jammy.20261110.113127
+ros-humble-rosbag2-storage-default-plugins	0.15.17-1jammy.20261110.121555
+ros-humble-rosbag2-transport	0.15.17-1jammy.20261110.124134
+=== Package prefixes ===
+/opt/ros/humble
+/opt/ros/humble
+/opt/ros/humble
+/opt/ros/humble

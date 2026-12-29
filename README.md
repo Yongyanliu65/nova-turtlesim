@@ -215,3 +215,16 @@ and integrity checks passed.
 - [Experiment Documentation](docs/bag_data_analysis.md)
 - [Analysis Results](results/bag_analysis/trial_02/)
 - [Analysis Script](scripts/analyze_turtle_bag.py)
+
+## ROS 2 Rosbag2 Source Code Study
+
+STEP 3 investigates the internal recording and playback
+pipelines of ROS 2 Humble rosbag2.
+
+- Source version: 0.15.17
+- Targeted source build: 3 packages completed
+- Official SQLite storage tests: 21/21 passed
+
+[Source Code Study](docs/rosbag_source_study.md)
+
+[Build and Test Evidence](results/rosbag_source_study/)

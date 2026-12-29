@@ -1,0 +1,93 @@
+60:TEST_F(StorageTestFixture, string_messages_are_written_and_read_to_and_from_sqlite3_storage) {
+72:  ASSERT_THAT(read_messages, SizeIs(3));
+74:    EXPECT_THAT(deserialize_message(read_messages[i]->serialized_data), Eq(string_messages[i]));
+75:    EXPECT_THAT(read_messages[i]->time_stamp, Eq(std::get<1>(messages[i])));
+76:    EXPECT_THAT(read_messages[i]->topic_name, Eq(topics[i]));
+80:TEST_F(StorageTestFixture, has_next_return_false_if_there_are_no_more_messages) {
+93:  EXPECT_TRUE(readable_storage->has_next());
+95:  EXPECT_TRUE(readable_storage->has_next());
+97:  EXPECT_FALSE(readable_storage->has_next());
+100:TEST_F(StorageTestFixture, get_next_returns_messages_in_timestamp_order) {
+113:  EXPECT_TRUE(readable_storage->has_next());
+115:  EXPECT_THAT(first_message->time_stamp, Eq(2));
+116:  EXPECT_TRUE(readable_storage->has_next());
+118:  EXPECT_THAT(second_message->time_stamp, Eq(6));
+119:  EXPECT_FALSE(readable_storage->has_next());
+122:TEST_F(StorageTestFixture, read_next_returns_filtered_messages) {
+141:  EXPECT_TRUE(readable_storage->has_next());
+143:  EXPECT_THAT(first_message->topic_name, Eq("topic2"));
+144:  EXPECT_TRUE(readable_storage->has_next());
+146:  EXPECT_THAT(second_message->topic_name, Eq("topic3"));
+147:  EXPECT_FALSE(readable_storage->has_next());
+157:  EXPECT_TRUE(readable_storage2->has_next());
+159:  EXPECT_THAT(third_message->topic_name, Eq("topic1"));
+160:  EXPECT_TRUE(readable_storage2->has_next());
+162:  EXPECT_THAT(fourth_message->topic_name, Eq("topic2"));
+163:  EXPECT_TRUE(readable_storage2->has_next());
+165:  EXPECT_THAT(fifth_message->topic_name, Eq("topic3"));
+166:  EXPECT_FALSE(readable_storage2->has_next());
+169:TEST_F(StorageTestFixture, get_all_topics_and_types_returns_the_correct_vector) {
+190:  EXPECT_THAT(
+198:TEST_F(StorageTestFixture, get_metadata_returns_correct_struct) {
+219:  EXPECT_THAT(metadata.storage_identifier, Eq("sqlite3"));
+220:  EXPECT_THAT(metadata.relative_file_paths, ElementsAreArray({db_filename}));
+221:  EXPECT_THAT(
+229:  EXPECT_THAT(metadata.message_count, Eq(3u));
+230:  EXPECT_THAT(
+234:  EXPECT_THAT(metadata.duration, Eq(std::chrono::seconds(2)));
+237:TEST_F(StorageTestFixture, get_metadata_returns_correct_struct_for_prefoxy_db_schema) {
+258:  EXPECT_THAT(metadata.storage_identifier, Eq("sqlite3"));
+259:  EXPECT_THAT(metadata.relative_file_paths, ElementsAreArray({db_filename}));
+260:  EXPECT_THAT(
+268:  EXPECT_THAT(metadata.message_count, Eq(3u));
+269:  EXPECT_THAT(
+273:  EXPECT_THAT(metadata.duration, Eq(std::chrono::seconds(2)));
+276:TEST_F(StorageTestFixture, messages_readable_for_prefoxy_db_schema) {
+290:  ASSERT_THAT(read_messages, SizeIs(3));
+292:    EXPECT_THAT(deserialize_message(read_messages[i]->serialized_data), Eq(string_messages[i]));
+293:    EXPECT_THAT(read_messages[i]->time_stamp, Eq(std::get<1>(messages[i])));
+294:    EXPECT_THAT(read_messages[i]->topic_name, Eq(topics[i]));
+298:TEST_F(StorageTestFixture, get_db_schema_version_returns_correct_value) {
+300:  EXPECT_EQ(writable_storage->get_db_schema_version(), -1);
+305:  EXPECT_GE(writable_storage->get_db_schema_version(), 3);
+308:TEST_F(StorageTestFixture, get_recorded_ros_distro_returns_correct_value) {
+310:  EXPECT_TRUE(writable_storage->get_recorded_ros_distro().empty());
+316:  EXPECT_EQ(writable_storage->get_recorded_ros_distro(), current_ros_distro);
+319:TEST_F(StorageTestFixture, check_backward_compatibility_with_schema_version_2) {
+324:  EXPECT_EQ(readable_storage->get_db_schema_version(), -1);
+325:  EXPECT_TRUE(readable_storage->get_recorded_ros_distro().empty());
+334:  EXPECT_EQ(readable_storage->get_db_schema_version(), 2);
+335:  EXPECT_TRUE(readable_storage->get_recorded_ros_distro().empty());
+338:TEST_F(StorageTestFixture, get_metadata_returns_correct_struct_if_no_messages) {
+349:  EXPECT_THAT(metadata.storage_identifier, Eq("sqlite3"));
+350:  EXPECT_THAT(metadata.relative_file_paths, ElementsAreArray({db_filename}));
+351:  EXPECT_THAT(metadata.topics_with_message_count, IsEmpty());
+352:  EXPECT_THAT(metadata.message_count, Eq(0u));
+353:  EXPECT_THAT(
+357:  EXPECT_THAT(metadata.duration, Eq(std::chrono::seconds(0)));
+360:TEST_F(StorageTestFixture, remove_topics_and_types_returns_the_empty_vector) {
+383:  EXPECT_THAT(topics_and_types, IsEmpty());
+386:TEST_F(StorageTestFixture, get_storage_identifier_returns_sqlite3) {
+389:  EXPECT_EQ(storage->get_storage_identifier(), "sqlite3");
+392:TEST_F(StorageTestFixture, get_relative_file_path_returns_db_name_with_ext) {
+402:  EXPECT_EQ(read_write_storage->get_relative_file_path(), storage_filename);
+410:  EXPECT_EQ(read_only_storage->get_relative_file_path(), storage_filename);
+417:  EXPECT_EQ(append_storage->get_relative_file_path(), storage_filename);
+420:TEST_F(StorageTestFixture, loads_config_file) {
+424:  EXPECT_NO_THROW(
+430:TEST_F(StorageTestFixture, storage_configuration_file_applies_over_storage_preset_profile) {
+443:  EXPECT_EQ(writable_storage->get_storage_setting("journal_mode"), "off");
+446:  EXPECT_EQ(writable_storage->get_storage_setting("synchronous"), "0");
+449:  EXPECT_EQ(writable_storage->get_storage_setting("cache_size"), "1337");
+452:TEST_F(StorageTestFixture, storage_preset_profile_applies_over_defaults) {
+464:  EXPECT_EQ(writable_storage->get_storage_setting("journal_mode"), "wal");
+467:  EXPECT_EQ(writable_storage->get_storage_setting("synchronous"), "1");
+470:TEST_F(StorageTestFixture, throws_on_invalid_pragma_in_config_file) {
+475:  EXPECT_THROW(
+482:TEST_F(StorageTestFixture, does_not_throw_on_message_too_big) {
+505:  EXPECT_NO_THROW(
+514:TEST(StoragePresetProfileValidation, parse_storage_preset_profile_works) {
+515:  EXPECT_EQ(
+519:  EXPECT_EQ(
+523:  EXPECT_EQ(
+527:  EXPECT_THROW(

@@ -1,0 +1,18 @@
+ROS distribution: Humble
+Upstream repository:
+https://github.com/ros2/rosbag2.git
+Release tag:
+0.15.17
+Commit:
+bc63926c2e06efa480a957549be88b614fa96c82
+Commit details:
+2026-09-07 0.15.17 (#2491)
+Package versions:
+rosbag2_transport:
+  <version>0.15.17</version>
+rosbag2_cpp:
+  <version>0.15.17</version>
+rosbag2_storage:
+  <version>0.15.17</version>
+rosbag2_storage_default_plugins:
+  <version>0.15.17</version>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="21" failures="0" disabled="0" errors="0" time="0.046" timestamp="2026-12-29T02:33:12" name="AllTests">
+  <testsuite name="StorageTestFixture" tests="20" failures="0" disabled="0" errors="0" time="0.046" timestamp="2026-12-29T02:33:12">
+    <testcase name="string_messages_are_written_and_read_to_and_from_sqlite3_storage" status="run" result="completed" time="0.003" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="has_next_return_false_if_there_are_no_more_messages" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_next_returns_messages_in_timestamp_order" status="run" result="completed" time="0.002" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="read_next_returns_filtered_messages" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_all_topics_and_types_returns_the_correct_vector" status="run" result="completed" time="0.002" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_metadata_returns_correct_struct" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_metadata_returns_correct_struct_for_prefoxy_db_schema" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="messages_readable_for_prefoxy_db_schema" status="run" result="completed" time="0.002" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_db_schema_version_returns_correct_value" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_recorded_ros_distro_returns_correct_value" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="check_backward_compatibility_with_schema_version_2" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_metadata_returns_correct_struct_if_no_messages" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="remove_topics_and_types_returns_the_empty_vector" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_storage_identifier_returns_sqlite3" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="get_relative_file_path_returns_db_name_with_ext" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="loads_config_file" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="storage_configuration_file_applies_over_storage_preset_profile" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="storage_preset_profile_applies_over_defaults" status="run" result="completed" time="0.022" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="throws_on_invalid_pragma_in_config_file" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+    <testcase name="does_not_throw_on_message_too_big" status="run" result="completed" time="0.001" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StorageTestFixture" />
+  </testsuite>
+  <testsuite name="StoragePresetProfileValidation" tests="1" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-29T02:33:12">
+    <testcase name="parse_storage_preset_profile_works" status="run" result="completed" time="0" timestamp="2026-12-29T02:33:12" classname="rosbag2_storage_default_plugins.StoragePresetProfileValidation" />
+  </testsuite>
+</testsuites>

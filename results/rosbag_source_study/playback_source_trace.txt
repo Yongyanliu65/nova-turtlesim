@@ -1,0 +1,201 @@
+=== 1. Playback CLI entry ===
+ros2bag/ros2bag/verb/play.py-150-        play_options.wait_acked_timeout = args.wait_for_all_acked
+ros2bag/ros2bag/verb/play.py-151-        play_options.disable_loan_message = args.disable_loan_message
+ros2bag/ros2bag/verb/play.py-152-
+ros2bag/ros2bag/verb/play.py:153:        player = Player(args.log_level)
+ros2bag/ros2bag/verb/play.py-154-        try:
+ros2bag/ros2bag/verb/play.py:155:            player.play(storage_options, play_options)
+ros2bag/ros2bag/verb/play.py-156-        except KeyboardInterrupt:
+ros2bag/ros2bag/verb/play.py-157-            pass
+=== 2. Python-C++ binding ===
+rosbag2_py/src/rosbag2_py/_transport.cpp-136-namespace rosbag2_py
+rosbag2_py/src/rosbag2_py/_transport.cpp-137-{
+rosbag2_py/src/rosbag2_py/_transport.cpp-138-
+rosbag2_py/src/rosbag2_py/_transport.cpp:139:class Player
+rosbag2_py/src/rosbag2_py/_transport.cpp-140-{
+rosbag2_py/src/rosbag2_py/_transport.cpp-141-public:
+rosbag2_py/src/rosbag2_py/_transport.cpp-142-  explicit Player(const std::string & log_level = "info")
+--
+rosbag2_py/src/rosbag2_py/_transport.cpp-154-    const rosbag2_storage::StorageOptions & storage_options,
+rosbag2_py/src/rosbag2_py/_transport.cpp-155-    PlayOptions & play_options)
+rosbag2_py/src/rosbag2_py/_transport.cpp-156-  {
+rosbag2_py/src/rosbag2_py/_transport.cpp:157:    auto reader = rosbag2_transport::ReaderWriterFactory::make_reader(storage_options);
+rosbag2_py/src/rosbag2_py/_transport.cpp:158:    auto player = std::make_shared<rosbag2_transport::Player>(
+rosbag2_py/src/rosbag2_py/_transport.cpp-159-      std::move(reader), storage_options, play_options);
+rosbag2_py/src/rosbag2_py/_transport.cpp-160-
+rosbag2_py/src/rosbag2_py/_transport.cpp-161-    rclcpp::executors::SingleThreadedExecutor exec;
+--
+rosbag2_py/src/rosbag2_py/_transport.cpp-164-      [&exec]() {
+rosbag2_py/src/rosbag2_py/_transport.cpp-165-        exec.spin();
+rosbag2_py/src/rosbag2_py/_transport.cpp-166-      });
+rosbag2_py/src/rosbag2_py/_transport.cpp:167:    player->play();
+rosbag2_py/src/rosbag2_py/_transport.cpp-168-
+rosbag2_py/src/rosbag2_py/_transport.cpp-169-    exec.cancel();
+rosbag2_py/src/rosbag2_py/_transport.cpp-170-    spin_thread.join();
+=== 3. Reader factory ===
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-25-namespace rosbag2_transport
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-26-{
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-27-
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp:28:std::unique_ptr<rosbag2_cpp::Reader> ReaderWriterFactory::make_reader(
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-29-  const rosbag2_storage::StorageOptions & storage_options)
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-30-{
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-31-  rosbag2_storage::MetadataIo metadata_io;
+--
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-34-  if (metadata_io.metadata_file_exists(storage_options.uri)) {
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-35-    auto metadata = metadata_io.read_metadata(storage_options.uri);
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-36-    if (!metadata.compression_format.empty()) {
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp:37:      reader_impl = std::make_unique<rosbag2_compression::SequentialCompressionReader>();
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-38-    }
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-39-  }
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-40-  if (!reader_impl) {
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp:41:    reader_impl = std::make_unique<rosbag2_cpp::readers::SequentialReader>();
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-42-  }
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-43-
+rosbag2_transport/src/rosbag2_transport/reader_writer_factory.cpp-44-  return std::make_unique<rosbag2_cpp::Reader>(std::move(reader_impl));
+=== 4. Reader ===
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-56-  reader_impl_->close();
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-57-}
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-58-
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp:59:bool Reader::has_next()
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-60-{
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-61-  return reader_impl_->has_next();
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-62-}
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-63-
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp:64:std::shared_ptr<rosbag2_storage::SerializedBagMessage> Reader::read_next()
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-65-{
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp:66:  return reader_impl_->read_next();
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-67-}
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-68-
+rosbag2_cpp/src/rosbag2_cpp/reader.cpp-69-const rosbag2_storage::BagMetadata & Reader::get_metadata() const
+=== 5. SequentialReader ===
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-147-// Note: if files in the bag are not time
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-148-// normalized, it's possible to read messages that have a timestamp
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-149-// before the timestamp of the last read upon a file roll-over.
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp:150:std::shared_ptr<rosbag2_storage::SerializedBagMessage> SequentialReader::read_next()
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-151-{
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-152-  if (storage_) {
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-153-    // performs rollover if necessary
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-154-    if (has_next()) {
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp:155:      auto message = storage_->read_next();
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp:156:      return converter_ ? converter_->convert(message) : message;
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-157-    }
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-158-    throw std::runtime_error("Bag is at end. No next message.");
+rosbag2_cpp/src/rosbag2_cpp/readers/sequential_reader.cpp-159-  }
+=== 6. SQLite read order ===
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-321-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-322-  return current_message_row_ != message_result_.end();
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-323-}
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-324-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:325:std::shared_ptr<rosbag2_storage::SerializedBagMessage> SqliteStorage::read_next()
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-326-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-327-  if (!read_statement_) {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-328-    prepare_for_reading();
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-329-  }
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-453-    "AND (messages.id >= " + std::to_string(seek_row_id_) + ")) "
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-454-    "OR (timestamp > " + std::to_string(seek_time_) + ")) ";
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-455-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-456-  // add order by time then id
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:457:  statement_str += "ORDER BY messages.timestamp, messages.id;";
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-458-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-459-  read_statement_ = database_->prepare_statement(statement_str);
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-460-  message_result_ = read_statement_->execute_query<
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-461-    std::shared_ptr<rcutils_uint8_array_t>, rcutils_time_point_value_t, std::string, int>();
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-465-void SqliteStorage::fill_topics_and_types()
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-466-{
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-467-  if (database_->field_exists("topics", "offered_qos_profiles")) {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-468-    auto statement = database_->prepare_statement(
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:469:      "SELECT name, type, serialization_format, offered_qos_profiles FROM topics ORDER BY id;");
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-470-    auto query_results =
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-471-      statement->execute_query<std::string, std::string, std::string, std::string>();
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-472-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-473-    for (auto result : query_results) {
+--
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-475-        {std::get<0>(result), std::get<1>(result), std::get<2>(result), std::get<3>(result)});
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-476-    }
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-477-  } else {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-478-    auto statement = database_->prepare_statement(
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp:479:      "SELECT name, type, serialization_format FROM topics ORDER BY id;");
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-480-    auto query_results = statement->execute_query<std::string, std::string, std::string>();
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-481-
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-482-    for (auto result : query_results) {
+rosbag2_storage_default_plugins/src/rosbag2_storage_default_plugins/sqlite/sqlite_storage.cpp-483-      all_topics_and_types_.push_back(
+=== 7. Player scheduling and publishing ===
+rosbag2_transport/src/rosbag2_transport/player.cpp-350-  bool next_message_published = false;
+rosbag2_transport/src/rosbag2_transport/player.cpp-351-  while (message_ptr != nullptr && !next_message_published) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-352-    {
+rosbag2_transport/src/rosbag2_transport/player.cpp:353:      next_message_published = publish_message(message_ptr);
+rosbag2_transport/src/rosbag2_transport/player.cpp:354:      clock_->jump(message_ptr->time_stamp);
+rosbag2_transport/src/rosbag2_transport/player.cpp-355-    }
+rosbag2_transport/src/rosbag2_transport/player.cpp-356-    message_queue_.pop();
+rosbag2_transport/src/rosbag2_transport/player.cpp-357-    message_ptr = peek_next_message_from_queue();
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-442-    if (!reader_->has_next()) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-443-      break;
+rosbag2_transport/src/rosbag2_transport/player.cpp-444-    }
+rosbag2_transport/src/rosbag2_transport/player.cpp:445:    message = reader_->read_next();
+rosbag2_transport/src/rosbag2_transport/player.cpp-446-    message_queue_.enqueue(message);
+rosbag2_transport/src/rosbag2_transport/player.cpp-447-  }
+rosbag2_transport/src/rosbag2_transport/player.cpp-448-}
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-461-    ready_to_play_from_queue_cv_.notify_all();
+rosbag2_transport/src/rosbag2_transport/player.cpp-462-  }
+rosbag2_transport/src/rosbag2_transport/player.cpp-463-  while (message_ptr != nullptr && rclcpp::ok()) {
+rosbag2_transport/src/rosbag2_transport/player.cpp:464:    // Do not move on until sleep_until returns true
+rosbag2_transport/src/rosbag2_transport/player.cpp-465-    // It will always sleep, so this is not a tight busy loop on pause
+rosbag2_transport/src/rosbag2_transport/player.cpp:466:    while (rclcpp::ok() && !clock_->sleep_until(message_ptr->time_stamp)) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-467-      if (std::atomic_exchange(&cancel_wait_for_next_message_, false)) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-468-        break;
+rosbag2_transport/src/rosbag2_transport/player.cpp-469-      }
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-476-        message_ptr = peek_next_message_from_queue();
+rosbag2_transport/src/rosbag2_transport/player.cpp-477-        continue;
+rosbag2_transport/src/rosbag2_transport/player.cpp-478-      }
+rosbag2_transport/src/rosbag2_transport/player.cpp:479:      publish_message(message_ptr);
+rosbag2_transport/src/rosbag2_transport/player.cpp-480-    }
+rosbag2_transport/src/rosbag2_transport/player.cpp-481-    message_queue_.pop();
+rosbag2_transport/src/rosbag2_transport/player.cpp-482-    message_ptr = peek_next_message_from_queue();
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-484-  // while we're in pause state, make sure we don't return
+rosbag2_transport/src/rosbag2_transport/player.cpp-485-  // if we happen to be at the end of queue
+rosbag2_transport/src/rosbag2_transport/player.cpp-486-  while (is_paused() && rclcpp::ok()) {
+rosbag2_transport/src/rosbag2_transport/player.cpp:487:    clock_->sleep_until(clock_->now());
+rosbag2_transport/src/rosbag2_transport/player.cpp-488-  }
+rosbag2_transport/src/rosbag2_transport/player.cpp-489-}
+rosbag2_transport/src/rosbag2_transport/player.cpp-490-
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-506-      publish_period, [this]() {
+rosbag2_transport/src/rosbag2_transport/player.cpp-507-        auto msg = rosgraph_msgs::msg::Clock();
+rosbag2_transport/src/rosbag2_transport/player.cpp-508-        msg.clock = rclcpp::Time(clock_->now());
+rosbag2_transport/src/rosbag2_transport/player.cpp:509:        clock_publisher_->publish(msg);
+rosbag2_transport/src/rosbag2_transport/player.cpp-510-      });
+rosbag2_transport/src/rosbag2_transport/player.cpp-511-  }
+rosbag2_transport/src/rosbag2_transport/player.cpp-512-
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-531-      get_logger());
+rosbag2_transport/src/rosbag2_transport/player.cpp-532-    try {
+rosbag2_transport/src/rosbag2_transport/player.cpp-533-      std::shared_ptr<rclcpp::GenericPublisher> pub =
+rosbag2_transport/src/rosbag2_transport/player.cpp:534:        create_generic_publisher(topic.name, topic.type, topic_qos);
+rosbag2_transport/src/rosbag2_transport/player.cpp-535-      std::shared_ptr<Player::PlayerPublisher> player_pub =
+rosbag2_transport/src/rosbag2_transport/player.cpp-536-        std::make_shared<Player::PlayerPublisher>(
+rosbag2_transport/src/rosbag2_transport/player.cpp-537-        std::move(pub), play_options_.disable_loan_message);
+--
+rosbag2_transport/src/rosbag2_transport/player.cpp-572-      auto message = rosbag2_interfaces::msg::ReadSplitEvent();
+rosbag2_transport/src/rosbag2_transport/player.cpp-573-      message.closed_file = info.closed_file;
+rosbag2_transport/src/rosbag2_transport/player.cpp-574-      message.opened_file = info.opened_file;
+rosbag2_transport/src/rosbag2_transport/player.cpp:575:      split_event_pub_->publish(message);
+rosbag2_transport/src/rosbag2_transport/player.cpp-576-    };
+rosbag2_transport/src/rosbag2_transport/player.cpp-577-  reader_->add_event_callbacks(callbacks);
+rosbag2_transport/src/rosbag2_transport/player.cpp-578-}
+rosbag2_transport/src/rosbag2_transport/player.cpp-579-
+rosbag2_transport/src/rosbag2_transport/player.cpp:580:bool Player::publish_message(rosbag2_storage::SerializedBagMessageSharedPtr message)
+rosbag2_transport/src/rosbag2_transport/player.cpp-581-{
+rosbag2_transport/src/rosbag2_transport/player.cpp-582-  bool message_published = false;
+rosbag2_transport/src/rosbag2_transport/player.cpp-583-  auto publisher_iter = publishers_.find(message->topic_name);
+rosbag2_transport/src/rosbag2_transport/player.cpp-584-  if (publisher_iter != publishers_.end()) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-585-    try {
+rosbag2_transport/src/rosbag2_transport/player.cpp:586:      publisher_iter->second->publish(rclcpp::SerializedMessage(*message->serialized_data));
+rosbag2_transport/src/rosbag2_transport/player.cpp-587-      message_published = true;
+rosbag2_transport/src/rosbag2_transport/player.cpp-588-    } catch (const std::exception & e) {
+rosbag2_transport/src/rosbag2_transport/player.cpp-589-      RCLCPP_ERROR_STREAM(
