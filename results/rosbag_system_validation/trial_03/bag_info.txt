@@ -1,0 +1,11 @@
+
+Files:             bag_0.db3
+Bag size:          117.1 KiB
+Storage id:        sqlite3
+Duration:          23.182854576s
+Start:             Dec 31 2026 02:15:49.203158017 (1798683349.203158017)
+End:               Dec 31 2026 02:16:12.386012593 (1798683372.386012593)
+Messages:          1550
+Topic information: Topic: /step4/sequence | Type: std_msgs/msg/Int32 | Count: 100 | Serialization Format: cdr
+                   Topic: /turtle1/pose | Type: turtlesim/msg/Pose | Count: 1450 | Serialization Format: cdr
+

@@ -1,0 +1,117 @@
+usage: ros2 bag record [-h] [-a] [-e REGEX] [-x EXCLUDE]
+                       [--include-unpublished-topics]
+                       [--include-hidden-topics] [-o OUTPUT]
+                       [-s {sqlite3,my_test_plugin}] [-f {a,s}]
+                       [--no-discovery] [-p POLLING_INTERVAL]
+                       [-b MAX_BAG_SIZE] [-d MAX_BAG_DURATION]
+                       [--max-cache-size MAX_CACHE_SIZE]
+                       [--compression-mode {none,file,message}]
+                       [--compression-format {fake_comp,zstd}]
+                       [--compression-queue-size COMPRESSION_QUEUE_SIZE]
+                       [--compression-threads COMPRESSION_THREADS]
+                       [--snapshot-mode] [--ignore-leaf-topics]
+                       [--qos-profile-overrides-path QOS_PROFILE_OVERRIDES_PATH]
+                       [--storage-preset-profile STORAGE_PRESET_PROFILE]
+                       [--storage-config-file STORAGE_CONFIG_FILE]
+                       [--start-paused] [--use-sim-time]
+                       [--log-level {debug,info,warn,error,fatal}]
+                       [--node-name NODE_NAME]
+                       [topics ...]
+
+Record ROS data to a bag
+
+positional arguments:
+  topics                List of topics to record.
+
+options:
+  -h, --help            show this help message and exit
+  -a, --all             Record all topics. Required if no explicit topic list
+                        or regex filters.
+  -e REGEX, --regex REGEX
+                        Record only topics containing provided regular
+                        expression. Applies on top of topics list.
+  -x EXCLUDE, --exclude EXCLUDE
+                        Exclude topics containing provided regular expression.
+                        Works on top of --all, --regex, or topics list.
+  --include-unpublished-topics
+                        Discover and record topics which have no publisher.
+                        Subscriptions on such topics will be made with default
+                        QoS unless otherwise specified in a QoS overrides
+                        file.
+  --include-hidden-topics
+                        Discover and record hidden topics as well. These are
+                        topics used internally by ROS 2 implementation.
+  -o OUTPUT, --output OUTPUT
+                        destination of the bagfile to create, defaults to a
+                        timestamped folder in the current directory
+  -s {sqlite3,my_test_plugin}, --storage {sqlite3,my_test_plugin}
+                        storage identifier to be used, defaults to 'sqlite3'
+  -f {a,s}, --serialization-format {a,s}
+                        rmw serialization format in which the messages are
+                        saved, defaults to the rmw currently in use
+  --no-discovery        disables topic auto discovery during recording: only
+                        topics present at startup will be recorded
+  -p POLLING_INTERVAL, --polling-interval POLLING_INTERVAL
+                        time in ms to wait between querying available topics
+                        for recording. It has no effect if --no-discovery is
+                        enabled.
+  -b MAX_BAG_SIZE, --max-bag-size MAX_BAG_SIZE
+                        maximum size in bytes before the bagfile will be
+                        split. Default it is zero, recording written in single
+                        bagfile and splitting is disabled.
+  -d MAX_BAG_DURATION, --max-bag-duration MAX_BAG_DURATION
+                        maximum duration in seconds before the bagfile will be
+                        split. Default is zero, recording written in single
+                        bagfile and splitting is disabled. If both splitting
+                        by size and duration are enabled, the bag will split
+                        at whichever threshold is reached first.
+  --max-cache-size MAX_CACHE_SIZE
+                        maximum size (in bytes) of messages to hold in each
+                        buffer of cache. Default is 100 mebibytes. The cache
+                        is handled through double buffering, which means that
+                        in pessimistic case up to twice the parameter value of
+                        memory is needed. A rule of thumb is to cache an order
+                        of magitude corresponding to about one second of total
+                        recorded data volume. If the value specified is 0,
+                        then every message is directly written to disk.
+  --compression-mode {none,file,message}
+                        Determine whether to compress by file or message.
+                        Default is 'none'.
+  --compression-format {fake_comp,zstd}
+                        Specify the compression format/algorithm. Default is
+                        none.
+  --compression-queue-size COMPRESSION_QUEUE_SIZE
+                        Number of files or messages that may be queued for
+                        compression before being dropped. Default is 1.
+  --compression-threads COMPRESSION_THREADS
+                        Number of files or messages that may be compressed in
+                        parallel. Default is 0, which will be interpreted as
+                        the number of CPU cores.
+  --snapshot-mode       Enable snapshot mode. Messages will not be written to
+                        the bagfile until the "/rosbag2_recorder/snapshot"
+                        service is called.
+  --ignore-leaf-topics  Ignore topics without a publisher.
+  --qos-profile-overrides-path QOS_PROFILE_OVERRIDES_PATH
+                        Path to a yaml file defining overrides of the QoS
+                        profile for specific topics.
+  --storage-preset-profile STORAGE_PRESET_PROFILE
+                        Select a configuration preset for storage. This flag
+                        settings can still be overriden by corresponding
+                        settings in the config passed with --storage-config-
+                        file.
+  --storage-config-file STORAGE_CONFIG_FILE
+                        Path to a yaml file defining storage specific
+                        configurations. For the default storage plugin
+                        settings are specified through syntax:write: pragmas:
+                        ["<setting_name>" = <setting_value>]For a list of
+                        sqlite3 settings, refer to sqlite3 documentation
+  --start-paused        Start the recorder in a paused state.
+  --use-sim-time        Use simulation time for message timestamps by
+                        subscribing to the /clock topic. Until first /clock
+                        message is received, no messages will be written to
+                        bag.
+  --log-level {debug,info,warn,error,fatal}
+                        Logging level.
+  --node-name NODE_NAME
+                        Specify the recorder node name. Default is
+                        rosbag2_recorder.

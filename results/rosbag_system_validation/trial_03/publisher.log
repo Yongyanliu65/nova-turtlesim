@@ -1,0 +1,19 @@
+Waiting for subscribers...
+Matched subscribers: 2
+Waiting for stable subscriber discovery...
+Subscription matching stable for 5 seconds.
+Published: 0
+Published: 10
+Published: 20
+Published: 30
+Published: 40
+Published: 50
+Published: 60
+Published: 70
+Published: 80
+Published: 90
+Published messages: 100
+Duration: 9.920264 s
+Actual frequency: 9.980 Hz
+Report: results/rosbag_system_validation/trial_03/publisher.json
+OVERALL: PASS

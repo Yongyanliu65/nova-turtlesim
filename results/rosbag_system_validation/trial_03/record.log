@@ -1,0 +1,11 @@
+[INFO] [1798683349.181894861] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1798683349.188576198] [rosbag2_storage]: Opened database 'results/rosbag_system_validation/trial_03/bag/bag_0.db3' for READ_WRITE.
+[INFO] [1798683349.191741983] [rosbag2_recorder]: Listening for topics...
+[INFO] [1798683349.191774235] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1798683349.198136855] [rosbag2_recorder]: Subscribed to topic '/turtle1/pose'
+[INFO] [1798683349.202429693] [rosbag2_recorder]: Subscribed to topic '/step4/sequence'
+[INFO] [1798683349.202714535] [rosbag2_recorder]: Recording...
+[INFO] [1798683349.203029687] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1798683372.388629642] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1798683372.389539348] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1798683372.389655514] [rosbag2_recorder]: Recording stopped

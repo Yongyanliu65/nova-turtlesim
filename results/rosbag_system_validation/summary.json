@@ -1,0 +1,77 @@
+{
+  "timing_tolerance_percent": 20.0,
+  "recording_trials": [
+    {
+      "trial": "trial_01_retry",
+      "published": 100,
+      "received": 100,
+      "bag_sequence_count": 100,
+      "bag_pose_count": 2067,
+      "bag_duration_s": 33.055915317,
+      "sequence_duration_s": 9.920204579,
+      "result": "PASS"
+    },
+    {
+      "trial": "trial_02",
+      "published": 100,
+      "received": 100,
+      "bag_sequence_count": 100,
+      "bag_pose_count": 1693,
+      "bag_duration_s": 27.071397188,
+      "sequence_duration_s": 9.919429659,
+      "result": "PASS"
+    },
+    {
+      "trial": "trial_03",
+      "published": 100,
+      "received": 100,
+      "bag_sequence_count": 100,
+      "bag_pose_count": 1450,
+      "bag_duration_s": 23.182854576,
+      "sequence_duration_s": 9.920111136,
+      "result": "PASS"
+    }
+  ],
+  "playback_trials": [
+    {
+      "rate": 1.0,
+      "received": 100,
+      "pose_count": 2067,
+      "expected_duration_s": 9.920204579,
+      "actual_duration_s": 9.920336769,
+      "absolute_error_ms": 0.13219000000042058,
+      "relative_error_percent": 0.0013325330032029027,
+      "ratio_to_normal": 1.0,
+      "result": "PASS"
+    },
+    {
+      "rate": 0.5,
+      "received": 100,
+      "pose_count": 2067,
+      "expected_duration_s": 19.840409158,
+      "actual_duration_s": 19.840319727,
+      "absolute_error_ms": 0.08943099999925153,
+      "relative_error_percent": 0.00045075179290438873,
+      "ratio_to_normal": 1.9999643347793288,
+      "result": "PASS"
+    },
+    {
+      "rate": 2.0,
+      "received": 100,
+      "pose_count": 2067,
+      "expected_duration_s": 4.9601022895,
+      "actual_duration_s": 4.960110263,
+      "absolute_error_ms": 0.007973499999813782,
+      "relative_error_percent": 0.00016075273319852333,
+      "ratio_to_normal": 0.49999414117672075,
+      "result": "PASS"
+    }
+  ],
+  "filtered_playback": {
+    "sequence_count": 100,
+    "pose_count": 0,
+    "duration_s": 9.917831828,
+    "result": "PASS"
+  },
+  "overall": "PASS"
+}

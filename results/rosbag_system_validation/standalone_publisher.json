@@ -1,0 +1,12 @@
+{
+  "message_count": 0,
+  "target_frequency_hz": 10,
+  "actual_frequency_hz": null,
+  "duration_s": 0.0,
+  "mean_interval_ms": null,
+  "min_interval_ms": null,
+  "max_interval_ms": null,
+  "samples": [],
+  "error": "Subscriber discovery timed out",
+  "result": "FAIL"
+}

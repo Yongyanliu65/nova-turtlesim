@@ -1,0 +1,45 @@
+=== System ===
+Linux Xinyi 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== System time ===
+2026-12-30T19:36:44,859436167-06:00
+               Local time: Wed 2026-12-30 19:36:45 CST
+           Universal time: Thu 2026-12-31 01:36:45 UTC
+                 RTC time: Thu 2026-12-31 01:36:44
+                Time zone: America/Chicago (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+=== Clock source ===
+tsc
+=== Docker ===
+Client: Docker Engine - Community
+ Version:           29.10.2
+ API version:       1.57
+ Go version:        go1.27.5
+ Git commit:        57d3ebd
+ Built:             Thu Dec 10 20:26:28 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.2
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.5
+  Git commit:       d47b472
+  Built:            Thu Dec 10 20:26:13 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.3
+  GitCommit:        4c315d1b6e22360ebab31214e9e4302f503988df
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+=== Docker Compose ===
+Docker Compose version v5.8.1
+=== Current containers ===
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS

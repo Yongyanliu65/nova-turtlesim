@@ -1,0 +1,413 @@
+{
+  "message_count": 100,
+  "target_frequency_hz": 10,
+  "actual_frequency_hz": 9.978903194544493,
+  "duration_s": 9.920929993000001,
+  "mean_interval_ms": 100.21141407070706,
+  "min_interval_ms": 100.147908,
+  "max_interval_ms": 100.922752,
+  "samples": [
+    {
+      "sequence_id": 0,
+      "monotonic_ns": 3138112306346
+    },
+    {
+      "sequence_id": 1,
+      "monotonic_ns": 3138212509055
+    },
+    {
+      "sequence_id": 2,
+      "monotonic_ns": 3138312733708
+    },
+    {
+      "sequence_id": 3,
+      "monotonic_ns": 3138412911950
+    },
+    {
+      "sequence_id": 4,
+      "monotonic_ns": 3138513130500
+    },
+    {
+      "sequence_id": 5,
+      "monotonic_ns": 3138613296057
+    },
+    {
+      "sequence_id": 6,
+      "monotonic_ns": 3138713467585
+    },
+    {
+      "sequence_id": 7,
+      "monotonic_ns": 3138813721507
+    },
+    {
+      "sequence_id": 8,
+      "monotonic_ns": 3138913905578
+    },
+    {
+      "sequence_id": 9,
+      "monotonic_ns": 3139014144934
+    },
+    {
+      "sequence_id": 10,
+      "monotonic_ns": 3139114372917
+    },
+    {
+      "sequence_id": 11,
+      "monotonic_ns": 3139214573670
+    },
+    {
+      "sequence_id": 12,
+      "monotonic_ns": 3139314869965
+    },
+    {
+      "sequence_id": 13,
+      "monotonic_ns": 3139415146271
+    },
+    {
+      "sequence_id": 14,
+      "monotonic_ns": 3139515345818
+    },
+    {
+      "sequence_id": 15,
+      "monotonic_ns": 3139615571831
+    },
+    {
+      "sequence_id": 16,
+      "monotonic_ns": 3139715765366
+    },
+    {
+      "sequence_id": 17,
+      "monotonic_ns": 3139815950816
+    },
+    {
+      "sequence_id": 18,
+      "monotonic_ns": 3139916162183
+    },
+    {
+      "sequence_id": 19,
+      "monotonic_ns": 3140016353842
+    },
+    {
+      "sequence_id": 20,
+      "monotonic_ns": 3140116603012
+    },
+    {
+      "sequence_id": 21,
+      "monotonic_ns": 3140216786888
+    },
+    {
+      "sequence_id": 22,
+      "monotonic_ns": 3140316971356
+    },
+    {
+      "sequence_id": 23,
+      "monotonic_ns": 3140417146391
+    },
+    {
+      "sequence_id": 24,
+      "monotonic_ns": 3140517328556
+    },
+    {
+      "sequence_id": 25,
+      "monotonic_ns": 3140617501089
+    },
+    {
+      "sequence_id": 26,
+      "monotonic_ns": 3140717693000
+    },
+    {
+      "sequence_id": 27,
+      "monotonic_ns": 3140817864655
+    },
+    {
+      "sequence_id": 28,
+      "monotonic_ns": 3140918043082
+    },
+    {
+      "sequence_id": 29,
+      "monotonic_ns": 3141018228197
+    },
+    {
+      "sequence_id": 30,
+      "monotonic_ns": 3141118433920
+    },
+    {
+      "sequence_id": 31,
+      "monotonic_ns": 3141218695631
+    },
+    {
+      "sequence_id": 32,
+      "monotonic_ns": 3141318891109
+    },
+    {
+      "sequence_id": 33,
+      "monotonic_ns": 3141419084001
+    },
+    {
+      "sequence_id": 34,
+      "monotonic_ns": 3141519316806
+    },
+    {
+      "sequence_id": 35,
+      "monotonic_ns": 3141619504763
+    },
+    {
+      "sequence_id": 36,
+      "monotonic_ns": 3141719722767
+    },
+    {
+      "sequence_id": 37,
+      "monotonic_ns": 3141819955643
+    },
+    {
+      "sequence_id": 38,
+      "monotonic_ns": 3141920190367
+    },
+    {
+      "sequence_id": 39,
+      "monotonic_ns": 3142020367850
+    },
+    {
+      "sequence_id": 40,
+      "monotonic_ns": 3142120539943
+    },
+    {
+      "sequence_id": 41,
+      "monotonic_ns": 3142220729719
+    },
+    {
+      "sequence_id": 42,
+      "monotonic_ns": 3142320926861
+    },
+    {
+      "sequence_id": 43,
+      "monotonic_ns": 3142421148820
+    },
+    {
+      "sequence_id": 44,
+      "monotonic_ns": 3142521418005
+    },
+    {
+      "sequence_id": 45,
+      "monotonic_ns": 3142621601336
+    },
+    {
+      "sequence_id": 46,
+      "monotonic_ns": 3142721786768
+    },
+    {
+      "sequence_id": 47,
+      "monotonic_ns": 3142821959178
+    },
+    {
+      "sequence_id": 48,
+      "monotonic_ns": 3142922188730
+    },
+    {
+      "sequence_id": 49,
+      "monotonic_ns": 3143022444682
+    },
+    {
+      "sequence_id": 50,
+      "monotonic_ns": 3143122596710
+    },
+    {
+      "sequence_id": 51,
+      "monotonic_ns": 3143222755318
+    },
+    {
+      "sequence_id": 52,
+      "monotonic_ns": 3143322921686
+    },
+    {
+      "sequence_id": 53,
+      "monotonic_ns": 3143423115873
+    },
+    {
+      "sequence_id": 54,
+      "monotonic_ns": 3143523386010
+    },
+    {
+      "sequence_id": 55,
+      "monotonic_ns": 3143623596417
+    },
+    {
+      "sequence_id": 56,
+      "monotonic_ns": 3143723845135
+    },
+    {
+      "sequence_id": 57,
+      "monotonic_ns": 3143824051963
+    },
+    {
+      "sequence_id": 58,
+      "monotonic_ns": 3143924220688
+    },
+    {
+      "sequence_id": 59,
+      "monotonic_ns": 3144024397333
+    },
+    {
+      "sequence_id": 60,
+      "monotonic_ns": 3144124614634
+    },
+    {
+      "sequence_id": 61,
+      "monotonic_ns": 3144224800060
+    },
+    {
+      "sequence_id": 62,
+      "monotonic_ns": 3144325061497
+    },
+    {
+      "sequence_id": 63,
+      "monotonic_ns": 3144425238933
+    },
+    {
+      "sequence_id": 64,
+      "monotonic_ns": 3144525490813
+    },
+    {
+      "sequence_id": 65,
+      "monotonic_ns": 3144625725572
+    },
+    {
+      "sequence_id": 66,
+      "monotonic_ns": 3144725929953
+    },
+    {
+      "sequence_id": 67,
+      "monotonic_ns": 3144826173066
+    },
+    {
+      "sequence_id": 68,
+      "monotonic_ns": 3144926414828
+    },
+    {
+      "sequence_id": 69,
+      "monotonic_ns": 3145026659465
+    },
+    {
+      "sequence_id": 70,
+      "monotonic_ns": 3145126839373
+    },
+    {
+      "sequence_id": 71,
+      "monotonic_ns": 3145227083870
+    },
+    {
+      "sequence_id": 72,
+      "monotonic_ns": 3145327231778
+    },
+    {
+      "sequence_id": 73,
+      "monotonic_ns": 3145427433663
+    },
+    {
+      "sequence_id": 74,
+      "monotonic_ns": 3145528356415
+    },
+    {
+      "sequence_id": 75,
+      "monotonic_ns": 3145628616005
+    },
+    {
+      "sequence_id": 76,
+      "monotonic_ns": 3145728913190
+    },
+    {
+      "sequence_id": 77,
+      "monotonic_ns": 3145829086726
+    },
+    {
+      "sequence_id": 78,
+      "monotonic_ns": 3145929265211
+    },
+    {
+      "sequence_id": 79,
+      "monotonic_ns": 3146029444885
+    },
+    {
+      "sequence_id": 80,
+      "monotonic_ns": 3146129600714
+    },
+    {
+      "sequence_id": 81,
+      "monotonic_ns": 3146229826408
+    },
+    {
+      "sequence_id": 82,
+      "monotonic_ns": 3146330034969
+    },
+    {
+      "sequence_id": 83,
+      "monotonic_ns": 3146430208552
+    },
+    {
+      "sequence_id": 84,
+      "monotonic_ns": 3146530391052
+    },
+    {
+      "sequence_id": 85,
+      "monotonic_ns": 3146630578672
+    },
+    {
+      "sequence_id": 86,
+      "monotonic_ns": 3146730751454
+    },
+    {
+      "sequence_id": 87,
+      "monotonic_ns": 3146830928545
+    },
+    {
+      "sequence_id": 88,
+      "monotonic_ns": 3146931113191
+    },
+    {
+      "sequence_id": 89,
+      "monotonic_ns": 3147031286014
+    },
+    {
+      "sequence_id": 90,
+      "monotonic_ns": 3147131459879
+    },
+    {
+      "sequence_id": 91,
+      "monotonic_ns": 3147231666858
+    },
+    {
+      "sequence_id": 92,
+      "monotonic_ns": 3147331872855
+    },
+    {
+      "sequence_id": 93,
+      "monotonic_ns": 3147432079251
+    },
+    {
+      "sequence_id": 94,
+      "monotonic_ns": 3147532255759
+    },
+    {
+      "sequence_id": 95,
+      "monotonic_ns": 3147632460652
+    },
+    {
+      "sequence_id": 96,
+      "monotonic_ns": 3147732673250
+    },
+    {
+      "sequence_id": 97,
+      "monotonic_ns": 3147832841083
+    },
+    {
+      "sequence_id": 98,
+      "monotonic_ns": 3147933048616
+    },
+    {
+      "sequence_id": 99,
+      "monotonic_ns": 3148033236339
+    }
+  ],
+  "error": null,
+  "result": "PASS"
+}

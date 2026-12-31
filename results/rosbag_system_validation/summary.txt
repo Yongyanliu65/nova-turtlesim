@@ -1,0 +1,16 @@
+=== RECORDING VALIDATION ===
+trial_01_retry: 100/100/100 | PASS
+trial_02: 100/100/100 | PASS
+trial_03: 100/100/100 | PASS
+
+=== PLAYBACK VALIDATION ===
+1.0x | Expected: 9.920205s | Actual: 9.920337s | Error: 0.001333% | PASS
+0.5x | Expected: 19.840409s | Actual: 19.840320s | Error: 0.000451% | PASS
+2.0x | Expected: 4.960102s | Actual: 4.960110s | Error: 0.000161% | PASS
+
+=== TOPIC FILTER VALIDATION ===
+Sequence messages: 100
+Pose messages: 0
+PASS
+
+OVERALL: PASS

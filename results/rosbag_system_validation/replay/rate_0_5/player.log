@@ -1,0 +1,4 @@
+[INFO] [1798683520.200688265] [rosbag2_storage]: Opened database 'results/rosbag_system_validation/trial_01_retry/bag/bag_0.db3' for READ_ONLY.
+[INFO] [1798683520.200774489] [rosbag2_player]: Set rate to 0.5
+[INFO] [1798683520.206795874] [rosbag2_player]: Sleep 5000000000 ns
+[INFO] [1798683525.207430429] [rosbag2_storage]: Opened database 'results/rosbag_system_validation/trial_01_retry/bag/bag_0.db3' for READ_ONLY.

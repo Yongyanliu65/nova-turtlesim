@@ -1,0 +1,20 @@
+Monitor ready. Press Ctrl+C after the experiment.
+Received: 10, last ID: 38
+Received: 20, last ID: 48
+Received: 30, last ID: 58
+Received: 40, last ID: 68
+Received: 50, last ID: 78
+Received: 60, last ID: 88
+Received: 70, last ID: 98
+Received messages: 71
+Missing IDs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, Received messages: 100
+Missing IDs: []
+Duplicate messages: 0
+Non-increasing pairs: 0
+Strict sequence match: True
+Duration: 9.920827 s
+Pose messages: 0
+Report: results/rosbag_system_validation/same_container_monitor.json
+OVERALL: FAIL
+onitor.json
+OVERALL: FAIL

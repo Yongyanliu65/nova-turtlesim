@@ -1,0 +1,15 @@
+ROS_DISTRO=humble
+ROS_DOMAIN_ID=42
+RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+ROS_LOCALHOST_ONLY=0
+FASTRTPS_DEFAULT_PROFILES_FILE=/data/config/fastdds_udp_only.xml
+FASTDDS_DEFAULT_PROFILES_FILE=
+Python 3.10.12
+=== Installed packages ===
+ros-humble-rclpy	3.3.22-1jammy.20261105.222008
+ros-humble-ros2bag	0.15.17-1jammy.20261110.130621
+ros-humble-rosbag2	0.15.17-1jammy.20261110.133901
+ros-humble-std-msgs	4.9.2-1jammy.20261105.200018
+ros-humble-turtlesim	1.4.3-1jammy.20261110.110517
+=== Python dependencies ===
+All dependencies OK

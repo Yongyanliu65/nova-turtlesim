@@ -228,3 +228,17 @@ pipelines of ROS 2 Humble rosbag2.
 [Source Code Study](docs/rosbag_source_study.md)
 
 [Build and Test Evidence](results/rosbag_source_study/)
+
+## End-to-End ROS 2 System Validation
+
+STEP 4 validates deterministic message recording,
+storage, playback timing and topic filtering.
+
+- Independent recordings: 3/3 passed
+- Playback rates: 3/3 passed
+- Deterministic sequence: 100/100 preserved
+- Filtered playback: passed
+
+[System Validation Report](docs/rosbag_system_validation.md)
+
+[Experimental Evidence](results/rosbag_system_validation/)
