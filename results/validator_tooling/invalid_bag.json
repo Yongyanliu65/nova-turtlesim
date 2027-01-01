@@ -1,0 +1,10 @@
+{
+  "bag": "results/validator_tooling/nonexistent_bag",
+  "diagnostics": [
+    {
+      "code": "BAG_NOT_FOUND",
+      "message": "Bag path does not exist: results/validator_tooling/nonexistent_bag"
+    }
+  ],
+  "result": "FAIL"
+}

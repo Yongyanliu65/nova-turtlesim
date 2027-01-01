@@ -1,0 +1,13 @@
+bag: PASS
+topics: PASS
+message_counts: PASS
+total_messages: PASS
+bag_duration_s: PASS
+sequence_duration_s: PASS
+sequence_values: PASS
+sequence_timestamps_ns: PASS
+missing_ids: PASS
+duplicate_count: PASS
+strict_sequence_match: PASS
+result: PASS
+Backward compatibility: PASS

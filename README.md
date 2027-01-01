@@ -270,6 +270,25 @@ All tested playback rates satisfied the predefined 20% timing tolerance.
 
 See the [consolidated validation summary](results/rosbag_system_validation/summary.txt) for the automated acceptance results.
 
+## Phase 2: Automated Bag Validation Tool
+
+The existing STEP 4 bag validator was refactored into a
+reusable automated validation tool.
+
+- ROS-independent validation functions
+- Structured error diagnostics and JSON reports
+- Explicit success and failure exit codes
+- Automated unit tests: 14/14 passed
+- Real bag integration: PASS
+- Backward compatibility: 12/12 original report fields preserved
+
+### Documentation and Evidence
+
+- [Validation Contract and Usage](docs/sequence_bag_validator.md)
+- [Validation Tool](scripts/verify_sequence_bag.py)
+- [Automated Tests](scripts/test_verify_sequence_bag.py)
+- [Test Results](results/validator_tooling/)
+
 ### Reproducibility
 
 Each study stage provides its own experimental procedure, execution commands, validation criteria, and supporting evidence.

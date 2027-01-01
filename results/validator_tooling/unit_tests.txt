@@ -1,0 +1,20 @@
+test_decoded_count_mismatch (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_duplicate_id (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_empty_pose_topic (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_incorrect_topic_type (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_invalid_bag_path (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_missing_id (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_missing_pose_topic (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_missing_sequence_topic (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_out_of_order (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_out_of_range_id (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_timestamp_count_mismatch (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_unexpected_topic (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_valid_sequence (test_verify_sequence_bag.SequenceBagTests) ... ok
+test_zero_duration (test_verify_sequence_bag.SequenceBagTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.044s
+
+OK
+Test exit code: 0

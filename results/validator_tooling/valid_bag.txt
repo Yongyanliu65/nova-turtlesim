@@ -1,0 +1,11 @@
+[INFO] [1798764255.521054044] [rosbag2_storage]: Opened database 'results/rosbag_system_validation/trial_01_retry/bag/bag_0.db3' for READ_ONLY.
+Sequence messages: 100
+Pose messages: 2067
+Missing IDs: []
+Duplicate messages: 0
+Strict sequence match: True
+Bag duration: 33.055915 s
+Sequence duration: 9.920205 s
+OVERALL: PASS
+Report: results/validator_tooling/valid_bag.json
+Validator exit code: 0

@@ -1,0 +1,4 @@
+[BAG_NOT_FOUND] Bag path does not exist: results/validator_tooling/nonexistent_bag
+OVERALL: FAIL
+Report: results/validator_tooling/invalid_bag.json
+Validator exit code: 2
