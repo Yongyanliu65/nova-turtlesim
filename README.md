@@ -282,6 +282,59 @@ reusable automated validation tool.
 - Real bag integration: PASS
 - Backward compatibility: 12/12 original report fields preserved
 
+### Quick Start
+
+Run the automated unit tests from the repository root.
+ROS 2 is not required for these tests.
+
+```bash
+python3 -m unittest discover \
+  -s scripts \
+  -p 'test_verify_sequence_bag.py' -v
+```
+
+Expected result: 14 tests passed.
+
+Build the ROS 2 Humble bag analysis environment if needed:
+
+```bash
+sudo docker build \
+  -t nova-turtlesim-bags \
+  -f docker/Dockerfile.bags .
+```
+
+Enter the Docker environment:
+
+```bash
+bash scripts/bag_shell.sh 43
+```
+
+Validate the existing STEP 4 bag:
+
+```bash
+python3 scripts/verify_sequence_bag.py \
+  results/rosbag_system_validation/trial_01_retry/bag \
+  --output results/validator_tooling/reproduced_valid_bag.json
+```
+
+Expected result: `OVERALL: PASS`, exit code 0.
+
+Test error handling with a nonexistent bag path:
+
+```bash
+python3 scripts/verify_sequence_bag.py \
+  results/validator_tooling/nonexistent_bag \
+  --output results/validator_tooling/reproduced_invalid_bag.json
+```
+
+Expected result: `BAG_NOT_FOUND`, `OVERALL: FAIL`, exit code 2.
+
+The reproduction commands generate separate reports without
+overwriting the original experimental evidence.
+
+For the full validation contract, report format, and limitations,
+see [Validation Contract and Usage](docs/sequence_bag_validator.md).
+
 ### Documentation and Evidence
 
 - [Validation Contract and Usage](docs/sequence_bag_validator.md)
