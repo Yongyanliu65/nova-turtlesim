@@ -96,14 +96,88 @@ the official ros2 bag info output.
 - [Automated Tests](../results/bag_analysis/trial_02/validation.txt)
 - [Reproducibility Report](../results/bag_analysis/trial_02/reproducibility.txt)
 
-## Limitations
+## Automated Testing
 
-The analyzer supports the four target Turtlesim topics
-and single-file SQLite3 bags.
+The validation logic is independent of ROS 2 and can be
+tested using the Python standard library.
 
-The timestamps represent recorded bag timestamps.
-Successful integrity checks do not independently prove
-loss-free capture of all original publications.
+Run the unit tests from the repository root:
 
-Independent reproduction on another machine remains
-future work.
+```bash
+python3 -m unittest discover \
+  -s scripts \
+  -p 'test_verify_sequence_bag.py' -v
+```
+
+All 14 unit tests passed, covering valid sequences,
+missing IDs, duplicate IDs, incorrect ordering,
+missing topics, incorrect topic types, unexpected topics,
+empty pose topics, out-of-range IDs, invalid duration,
+count mismatches, and invalid bag paths.
+
+## Integration Testing
+
+Open the ROS 2 Humble Docker environment:
+
+```bash
+bash scripts/bag_shell.sh 43
+```
+
+Validate an existing STEP 4 bag:
+
+```bash
+python3 scripts/verify_sequence_bag.py \
+  results/rosbag_system_validation/trial_01_retry/bag \
+  --output results/validator_tooling/valid_bag.json
+```
+
+Test an invalid bag path:
+
+```bash
+python3 scripts/verify_sequence_bag.py \
+  results/validator_tooling/nonexistent_bag \
+  --output results/validator_tooling/invalid_bag.json
+```
+
+### Results
+
+| Check | Result |
+|---|---|
+| Unit tests | 14/14 PASS |
+| Valid bag sequence messages | 100/100 |
+| Valid bag pose messages | 2067 |
+| Missing IDs | 0 |
+| Duplicate messages | 0 |
+| Strict sequence ordering | PASS |
+| Bag duration | 33.055915 s |
+| Sequence duration | 9.920205 s |
+| Valid bag exit code | 0 |
+| Invalid path exit code | 2 |
+| Previous report field compatibility | 12/12 PASS |
+
+The refactored validator preserved all 12 fields and values
+from the original STEP 4 verification report for the tested bag.
+
+## Experimental Evidence
+
+- [Unit test results](../results/validator_tooling/unit_tests.txt)
+- [Valid bag report](../results/validator_tooling/valid_bag.json)
+- [Valid bag execution log](../results/validator_tooling/valid_bag.txt)
+- [Invalid bag report](../results/validator_tooling/invalid_bag.json)
+- [Invalid path execution log](../results/validator_tooling/invalid_bag.txt)
+- [Backward compatibility results](../results/validator_tooling/compatibility.txt)
+
+## Conclusion and Limitations
+
+The existing sequence bag validator was refactored into a
+reusable automated validation tool with independent validation
+functions, structured diagnostics, JSON reports, and explicit
+exit codes.
+
+All unit tests and the tested real-bag integration passed.
+The original STEP 4 bag and verification report were not
+overwritten by the integration procedure.
+
+This tool validates the designated sequence topic and required
+topic configuration. It does not establish global cross-topic
+ordering or exact per-message timing fidelity.
